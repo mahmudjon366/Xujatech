@@ -24,18 +24,8 @@ async function seed() {
         const backupPath = `./backup_${new Date().toISOString().split('T')[0]}.json`;
         fs.writeFileSync(backupPath, JSON.stringify(backupData, null, 2));
         console.log(`✅ Backup saqlandi: ${backupPath}`);
-        console.log('⚠️  DIQQAT: Barcha mavjud ma\'lumotlar o\'chiriladi!');
+        console.log('⚠️  DIQQAT: Yangi ma\'lumotlar qo\'shiladi!');
         console.log(`📁 Backup fayl: ${backupPath}`);
-        await models_1.User.deleteMany({});
-        await models_1.Category.deleteMany({});
-        await models_1.Product.deleteMany({});
-        await models_1.Customer.deleteMany({});
-        await models_1.Setting.deleteMany({});
-        try {
-            await mongoose_1.default.connection.collection('products').dropIndexes();
-        }
-        catch (e) {
-        }
         await models_1.User.create({
             username: 'admin',
             password: 'admin123',

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, UserPlus, Edit, Trash2, X, Eye, EyeOff, Search, Store } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -124,7 +124,7 @@ const Cashiers: React.FC = () => {
 
   // Kassir panelga o'tish
   const openCashierPOS = (cashier: Cashier) => {
-    // Kassir ma'lumotlarini localStorage ga saqlash
+    // Kassir ma'lumotlarini localStorage ga {t('common.save')}
     localStorage.setItem('selectedCashier', JSON.stringify(cashier));
     // Kassir POS sahifasiga o'tish
     navigate(`/${cashier._id}/pos`);
@@ -267,3 +267,5 @@ const Cashiers: React.FC = () => {
 };
 
 export default Cashiers;
+
+

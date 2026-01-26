@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { RootState } from '../store/store';
@@ -508,7 +508,7 @@ const POS: React.FC = () => {
                       <td colSpan={6} className="text-center py-16">
                         <Package className="w-16 h-16 text-gray-200 mx-auto mb-4" />
                         <p className="text-gray-400 font-medium">{t('pos.emptyCart')}</p>
-                        <p className="text-gray-300 text-sm mt-1">Mahsulot qo'shish uchun shtrix-kodni kiriting</p>
+                        <p className="text-gray-300 text-sm mt-1">{t('pos.scanQRBarcode')}</p>
                       </td>
                     </tr>
                   ) : (
@@ -629,7 +629,7 @@ const POS: React.FC = () => {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
-                  placeholder={inputMode === 'code' ? 'Kod kiriting...' : inputMode === 'price' ? 'Narx...' : 'Soni...'}
+                  placeholder={inputMode === 'code' ? 'Kod kiriting...' : inputMode === 'price' ? 'Narx...' : t('common.count') + '...'}
                   className="input text-center text-lg"
                 />
               </div>
@@ -1512,7 +1512,7 @@ const printReceipt = (data: ReceiptData) => {
       
       <div class="totals">
         <div class="total-row"><span>Mahsulotlar:</span><span>${items.length} ta</span></div>
-        <div class="total-row main"><span>JAMI:</span><span>${totalAmount.toLocaleString()} so'm</span></div>
+        <div class="total-row main"><span>Jami:</span><span>${totalAmount.toLocaleString()} so'm</span></div>
         <div class="total-row"><span>To'lov turi:</span><span>${paymentMethodText}</span></div>
         ${paymentMethod === 'cash' ? `
           <div class="total-row"><span>Qabul qilindi:</span><span>${receivedAmount.toLocaleString()} so'm</span></div>
@@ -1573,6 +1573,7 @@ interface InstallmentPlan {
 }
 
 const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer, cashierName, cashierId, onClose, onSuccess }) => {
+  const { t } = useLanguage(); // Add this line to get access to t function
   const [paymentMethod, setPaymentMethod] = useState<'cash' | 'card' | 'credit' | 'mixed'>('cash');
   const [receivedAmount, setReceivedAmount] = useState('');
   const [loading, setLoading] = useState(false);
@@ -1737,11 +1738,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer
         setNewCustomerAddress('');
         setShowAddCustomer(false);
       } else {
-        toast.error(data.message || 'Xatolik yuz berdi');
+        toast.error(data.message || t('errors.somethingWentWrong'));
       }
     } catch (error) {
       console.error('Add customer error:', error);
-      toast.error("Mijoz qo'shishda xatolik");
+      toast.error(t('errors.customerAddError'));
     } finally {
       setAddingCustomer(false);
     }
@@ -1899,7 +1900,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer
         }
         onSuccess();
       } else {
-        toast.error(result.message || 'Xatolik');
+        toast.error(result.message || t('common.error'));
       }
     } catch {
       toast.error("To'lovda xatolik");
@@ -1929,7 +1930,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer
         </div>
         <div className="p-5">
           <div className="text-center mb-6 p-5 bg-emerald-50 rounded-2xl">
-            <div className="text-sm text-emerald-600 font-medium mb-1">Jami summa</div>
+            <div className="text-sm text-emerald-600 font-medium mb-1">{t('common.total')} summa</div>
             <div className="text-4xl font-bold text-emerald-700">{totalAmount.toLocaleString()} <span className="text-lg">so'm</span></div>
           </div>
           <div className="grid grid-cols-4 gap-2 mb-6">
@@ -2018,7 +2019,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer
               {(changeWithUsd > 0 || (totalReceivedWithUsd > 0 && totalReceivedWithUsd >= totalAmount)) && (
                 <div className="mb-4 text-center p-3 bg-emerald-50 rounded-xl">
                   <div className="text-sm text-gray-600 mb-1">
-                    Jami qabul qilindi: {totalReceivedWithUsd.toLocaleString()} so'm
+                    {t('common.total')} qabul qilindi: {totalReceivedWithUsd.toLocaleString()} so'm
                     {receivedUsdAmount > 0 && <span className="text-blue-600"> (${receivedUsdAmount} + {received.toLocaleString()})</span>}
                   </div>
                   {changeWithUsd > 0 && (
@@ -2063,11 +2064,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer
                     className="text-xs text-orange-600 hover:text-orange-700 font-medium flex items-center gap-1"
                   >
                     <Plus className="w-3 h-3" />
-                    Yangi mijoz
+                    {t('common.new')} mijoz
                   </button>
                 </div>
 
-                {/* Yangi mijoz qo'shish formasi */}
+                {/* {t('common.new')} mijoz {t('common.add')} formasi */}
                 {showAddCustomer && (
                   <div className="mb-3 p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-2">
                     <input
@@ -2116,7 +2117,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer
                         ) : (
                           <>
                             <Check className="w-3 h-3" />
-                            Qo'shish
+                            {t('common.add')}
                           </>
                         )}
                       </button>
@@ -2157,7 +2158,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer
               {selectedCustomerId && remainingCredit > 0 && (
                 <div className="p-4 bg-gray-50 rounded-xl space-y-3">
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-500">Jami summa:</span>
+                    <span className="text-gray-500">{t('common.total')} summa:</span>
                     <span className="font-semibold">{totalAmount.toLocaleString()} so'm</span>
                   </div>
                   <div className="flex justify-between text-sm">
@@ -2275,11 +2276,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer
                     className="text-xs text-purple-600 hover:text-purple-700 font-medium flex items-center gap-1"
                   >
                     <Plus className="w-3 h-3" />
-                    Yangi mijoz
+                    {t('common.new')} mijoz
                   </button>
                 </div>
 
-                {/* Yangi mijoz qo'shish formasi */}
+                {/* {t('common.new')} mijoz {t('common.add')} formasi */}
                 {showAddCustomer && (
                   <div className="mb-3 p-3 bg-purple-50 border border-purple-200 rounded-xl space-y-2">
                     <input
@@ -2328,7 +2329,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer
                         ) : (
                           <>
                             <Check className="w-3 h-3" />
-                            Qo'shish
+                            {t('common.add')}
                           </>
                         )}
                       </button>
@@ -2367,7 +2368,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ totalAmount, cart, customer
               {/* Hisob-kitob */}
               <div className="p-4 bg-gray-50 rounded-xl space-y-3">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-500">Jami summa:</span>
+                  <span className="text-gray-500">{t('common.total')} summa:</span>
                   <span className="font-semibold">{totalAmount.toLocaleString()} so'm</span>
                 </div>
                 <div className="flex justify-between text-sm">
@@ -2769,7 +2770,7 @@ const ProductsTab: React.FC<ProductsTabProps> = ({ t }) => {
 
   const handleAddCategory = async () => {
     if (!newCategoryName.trim()) {
-      toast.error('Kategoriya nomini kiriting');
+      toast.error(t('products.enterCategoryNameRequired'));
       return;
     }
     try {
@@ -2781,7 +2782,7 @@ const ProductsTab: React.FC<ProductsTabProps> = ({ t }) => {
       });
       const data = await response.json();
       if (data.success) {
-        toast.success('Kategoriya qo\'shildi');
+        toast.success(t('products.categoryAdded'));
         setNewCategoryName('');
         setShowAddCategoryInput(false);
         loadCategories();
@@ -2789,10 +2790,10 @@ const ProductsTab: React.FC<ProductsTabProps> = ({ t }) => {
           setForm({ ...form, category_id: data.data._id });
         }
       } else {
-        toast.error(data.message || 'Xatolik');
+        toast.error(data.message || t('common.error'));
       }
     } catch (error) {
-      toast.error('Xatolik yuz berdi');
+      toast.error(t('errors.somethingWentWrong'));
     }
   };
 
@@ -2996,23 +2997,23 @@ const ProductsTab: React.FC<ProductsTabProps> = ({ t }) => {
               <button onClick={() => setShowAddModal(false)} className="p-2 hover:bg-white/20 rounded-xl"><X className="w-5 h-5 text-white" /></button>
             </div>
             <div className="p-6 space-y-5 max-h-[60vh] overflow-y-auto">
-              {/* Kategoriya */}
+              {/* {t('products.category')} */}
               <div className="bg-gray-50 rounded-2xl p-4">
                 <div className="flex items-center justify-between mb-3">
-                  <label className="text-sm font-semibold text-gray-700">Kategoriya</label>
+                  <label className="text-sm font-semibold text-gray-700">{t('products.category')}</label>
                   {form.category_id && (
-                    <button type="button" onClick={() => setForm({ ...form, category_id: '' })} className="text-xs text-red-500 hover:text-red-600 font-medium">Tozalash</button>
+                    <button type="button" onClick={() => setForm({ ...form, category_id: '' })} className="text-xs text-red-500 hover:text-red-600 font-medium">{t('common.clear')}</button>
                   )}
                 </div>
                 {form.category_id && (
                   <div className="mb-3 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-xl">
-                    <span className="text-sm text-gray-600">Tanlangan: </span>
+                    <span className="text-sm text-gray-600">{t('common.selected')}: </span>
                     <span className="text-sm font-semibold text-emerald-700">{categories.find(c => c._id === form.category_id)?.name || '—'}</span>
                   </div>
                 )}
                 <div className="space-y-2 max-h-32 overflow-y-auto mb-3">
                   {categories.length === 0 ? (
-                    <p className="text-sm text-gray-400 text-center py-4">Kategoriyalar yo'q</p>
+                    <p className="text-sm text-gray-400 text-center py-4">{t('products.category')}lar yo'q</p>
                   ) : (
                     categories.map((cat) => (
                       <div
@@ -3027,13 +3028,13 @@ const ProductsTab: React.FC<ProductsTabProps> = ({ t }) => {
                 </div>
                 {showAddCategoryInput ? (
                   <div className="flex gap-2">
-                    <input type="text" value={newCategoryName} onChange={(e) => setNewCategoryName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleAddCategory()} className="flex-1 px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm" placeholder="Kategoriya nomi..." autoFocus />
+                    <input type="text" value={newCategoryName} onChange={(e) => setNewCategoryName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleAddCategory()} className="flex-1 px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm" placeholder="{t('products.category')} nomi..." autoFocus />
                     <button type="button" onClick={handleAddCategory} className="px-4 py-2.5 bg-emerald-500 text-white rounded-xl text-sm font-medium"><Check className="w-4 h-4" /></button>
                     <button type="button" onClick={() => { setShowAddCategoryInput(false); setNewCategoryName(''); }} className="px-4 py-2.5 bg-gray-200 text-gray-600 rounded-xl text-sm font-medium"><X className="w-4 h-4" /></button>
                   </div>
                 ) : (
                   <button type="button" onClick={() => setShowAddCategoryInput(true)} className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-dashed border-gray-300 rounded-xl text-sm font-medium text-gray-500 hover:border-emerald-400 hover:text-emerald-600 hover:bg-emerald-50 transition-all">
-                    <Plus className="w-4 h-4" /> Kategoriya yaratish
+                    <Plus className="w-4 h-4" /> {t('products.createCategory')}
                   </button>
                 )}
               </div>
@@ -3078,9 +3079,9 @@ const ProductsTab: React.FC<ProductsTabProps> = ({ t }) => {
               </div>
             </div>
             <div className="p-6 bg-gray-50 flex gap-3">
-              <button onClick={() => setShowAddModal(false)} className="flex-1 px-4 py-3 text-gray-700 bg-white rounded-xl hover:bg-gray-100 font-semibold transition-all border border-gray-200">Bekor qilish</button>
+              <button onClick={() => setShowAddModal(false)} className="flex-1 px-4 py-3 text-gray-700 bg-white rounded-xl hover:bg-gray-100 font-semibold transition-all border border-gray-200">{t('common.cancel')}</button>
               <button onClick={handleAddProduct} disabled={saving} className="flex-1 px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold disabled:opacity-50">
-                {saving ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto"></div> : "Qo'shish"}
+                {saving ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto"></div> : "{t('common.add')}"}
               </button>
             </div>
           </div>
@@ -3092,27 +3093,27 @@ const ProductsTab: React.FC<ProductsTabProps> = ({ t }) => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowEditModal(false)}>
           <div className="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="p-6 flex justify-between items-center bg-gradient-to-r from-emerald-500 to-teal-600">
-              <h3 className="text-xl font-bold text-white">Mahsulotni tahrirlash</h3>
+              <h3 className="text-xl font-bold text-white">{t('products.title')}ni {t('common.edit')}</h3>
               <button onClick={() => setShowEditModal(false)} className="p-2 hover:bg-white/20 rounded-xl"><X className="w-5 h-5 text-white" /></button>
             </div>
             <div className="p-6 space-y-5 max-h-[60vh] overflow-y-auto">
-              {/* Kategoriya */}
+              {/* {t('products.category')} */}
               <div className="bg-gray-50 rounded-2xl p-4">
                 <div className="flex items-center justify-between mb-3">
-                  <label className="text-sm font-semibold text-gray-700">Kategoriya</label>
+                  <label className="text-sm font-semibold text-gray-700">{t('products.category')}</label>
                   {form.category_id && (
-                    <button type="button" onClick={() => setForm({ ...form, category_id: '' })} className="text-xs text-red-500 hover:text-red-600 font-medium">Tozalash</button>
+                    <button type="button" onClick={() => setForm({ ...form, category_id: '' })} className="text-xs text-red-500 hover:text-red-600 font-medium">{t('common.clear')}</button>
                   )}
                 </div>
                 {form.category_id && (
                   <div className="mb-3 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-xl">
-                    <span className="text-sm text-gray-600">Tanlangan: </span>
+                    <span className="text-sm text-gray-600">{t('common.selected')}: </span>
                     <span className="text-sm font-semibold text-emerald-700">{categories.find(c => c._id === form.category_id)?.name || '—'}</span>
                   </div>
                 )}
                 <div className="space-y-2 max-h-32 overflow-y-auto mb-3">
                   {categories.length === 0 ? (
-                    <p className="text-sm text-gray-400 text-center py-4">Kategoriyalar yo'q</p>
+                    <p className="text-sm text-gray-400 text-center py-4">{t('products.category')}lar yo'q</p>
                   ) : (
                     categories.map((cat) => (
                       <div
@@ -3127,13 +3128,13 @@ const ProductsTab: React.FC<ProductsTabProps> = ({ t }) => {
                 </div>
                 {showAddCategoryInput ? (
                   <div className="flex gap-2">
-                    <input type="text" value={newCategoryName} onChange={(e) => setNewCategoryName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleAddCategory()} className="flex-1 px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm" placeholder="Kategoriya nomi..." autoFocus />
+                    <input type="text" value={newCategoryName} onChange={(e) => setNewCategoryName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleAddCategory()} className="flex-1 px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm" placeholder="{t('products.category')} nomi..." autoFocus />
                     <button type="button" onClick={handleAddCategory} className="px-4 py-2.5 bg-emerald-500 text-white rounded-xl text-sm font-medium"><Check className="w-4 h-4" /></button>
                     <button type="button" onClick={() => { setShowAddCategoryInput(false); setNewCategoryName(''); }} className="px-4 py-2.5 bg-gray-200 text-gray-600 rounded-xl text-sm font-medium"><X className="w-4 h-4" /></button>
                   </div>
                 ) : (
                   <button type="button" onClick={() => setShowAddCategoryInput(true)} className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-dashed border-gray-300 rounded-xl text-sm font-medium text-gray-500 hover:border-emerald-400 hover:text-emerald-600 hover:bg-emerald-50 transition-all">
-                    <Plus className="w-4 h-4" /> Kategoriya yaratish
+                    <Plus className="w-4 h-4" /> {t('products.createCategory')}
                   </button>
                 )}
               </div>
@@ -3178,9 +3179,9 @@ const ProductsTab: React.FC<ProductsTabProps> = ({ t }) => {
               </div>
             </div>
             <div className="p-6 bg-gray-50 flex gap-3">
-              <button onClick={() => setShowEditModal(false)} className="flex-1 px-4 py-3 text-gray-700 bg-white rounded-xl hover:bg-gray-100 font-semibold transition-all border border-gray-200">Bekor qilish</button>
+              <button onClick={() => setShowEditModal(false)} className="flex-1 px-4 py-3 text-gray-700 bg-white rounded-xl hover:bg-gray-100 font-semibold transition-all border border-gray-200">{t('common.cancel')}</button>
               <button onClick={handleEditProduct} disabled={saving} className="flex-1 px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold disabled:opacity-50">
-                {saving ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto"></div> : 'Saqlash'}
+                {saving ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto"></div> : t('common.save')}
               </button>
             </div>
           </div>
@@ -3232,7 +3233,7 @@ const ProductsTab: React.FC<ProductsTabProps> = ({ t }) => {
                     return;
                   }
 
-                  // Yangi oyna ochib chop etish
+                  // {t('common.new')} oyna ochib chop etish
                   const printWindow = window.open('', '_blank', 'width=220,height=110');
                   if (!printWindow) {
                     toast.error('Popup bloklangan. Ruxsat bering.');
@@ -3619,3 +3620,6 @@ const CustomersTab: React.FC<CustomersTabProps> = ({ t, cashierId }) => {
 };
 
 export default POS;
+
+
+

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Truck,
   Plus,
@@ -73,7 +73,7 @@ const Deliveries: React.FC = () => {
   const [productSearch, setProductSearch] = useState('');
   const [showProductDropdown, setShowProductDropdown] = useState(false);
   
-  // Yangi mahsulot qo'shish
+  // {t('common.new')} {t('products.title')} {t('common.add')}
   const [showNewProductForm, setShowNewProductForm] = useState(false);
   const [newProductForm, setNewProductForm] = useState({
     name: '',
@@ -102,7 +102,7 @@ const Deliveries: React.FC = () => {
       }
     } catch (error) {
       console.error('Load deliveries error:', error);
-      toast.error('Xatolik yuz berdi');
+      toast.error(t('errors.somethingWentWrong'));
     } finally {
       setLoading(false);
     }
@@ -144,7 +144,7 @@ const Deliveries: React.FC = () => {
       return;
     }
     if (selectedItems.length === 0) {
-      toast.error("Kamida bitta mahsulot qo'shing");
+      toast.error("Kamida bitta {t('products.title')} qo'shing");
       return;
     }
 
@@ -178,10 +178,10 @@ const Deliveries: React.FC = () => {
         loadProducts();
         loadMonthlyStats();
       } else {
-        toast.error(data.message || 'Xatolik');
+        toast.error(data.message || t('common.error'));
       }
     } catch (error) {
-      toast.error('Xatolik yuz berdi');
+      toast.error(t('errors.somethingWentWrong'));
     }
   };
 
@@ -204,10 +204,10 @@ const Deliveries: React.FC = () => {
         loadProducts();
         loadMonthlyStats();
       } else {
-        toast.error(data.message || 'Xatolik');
+        toast.error(data.message || t('common.error'));
       }
     } catch (error) {
-      toast.error('Xatolik yuz berdi');
+      toast.error(t('errors.somethingWentWrong'));
     }
   };
 
@@ -224,10 +224,10 @@ const Deliveries: React.FC = () => {
     setNewProductForm({ name: '', barcode: '', purchasePrice: '', sellingPrice: '', unit: 'dona' });
   };
 
-  // Yangi mahsulot yaratish va ro'yxatga qo'shish
+  // {t('common.new')} {t('products.title')} yaratish va ro'yxatga {t('common.add')}
   const handleCreateNewProduct = async () => {
     if (!newProductForm.name.trim()) {
-      toast.error('Mahsulot nomini kiriting');
+      toast.error(t('products.enterProductName'));
       return;
     }
     if (!newProductForm.sellingPrice) {
@@ -255,9 +255,9 @@ const Deliveries: React.FC = () => {
 
       const data = await response.json();
       if (data.success) {
-        toast.success("Mahsulot yaratildi");
+        toast.success("{t('products.title')} yaratildi");
         
-        // Yangi mahsulotni ro'yxatga qo'shish
+        // {t('common.new')} {t('products.title')}ni ro'yxatga {t('common.add')}
         const newProduct = data.data;
         setSelectedItems([
           ...selectedItems,
@@ -269,24 +269,24 @@ const Deliveries: React.FC = () => {
           },
         ]);
         
-        // Formni tozalash
+        // Formni {t('common.clear')}
         setShowNewProductForm(false);
         setNewProductForm({ name: '', barcode: '', purchasePrice: '', sellingPrice: '', unit: 'dona' });
         setProductSearch('');
         
-        // Mahsulotlar ro'yxatini yangilash
+        // {t('products.title')}lar ro'yxatini {t('common.new')}lash
         loadProducts();
       } else {
-        toast.error(data.message || 'Xatolik');
+        toast.error(data.message || t('common.error'));
       }
     } catch (error) {
-      toast.error('Xatolik yuz berdi');
+      toast.error(t('errors.somethingWentWrong'));
     }
   };
 
   const addProductToList = (product: Product) => {
     if (selectedItems.find((item) => item.productId === product._id)) {
-      toast.error('Bu mahsulot allaqachon qo\'shilgan');
+      toast.error(t('deliveries.productAlreadyAdded'));
       return;
     }
 
@@ -359,7 +359,7 @@ const Deliveries: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Qidirish..."
+              placeholder="{t('common.search')}"
               className="w-full pl-10 pr-4 py-2.5 bg-gray-100/80 border-0 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all"
             />
           </div>
@@ -456,7 +456,7 @@ const Deliveries: React.FC = () => {
                     <p className="text-lg font-bold text-gray-900">
                       {formatMoney(delivery.totalAmount)} so'm
                     </p>
-                    <p className="text-xs text-gray-500">{delivery.items.length} mahsulot</p>
+                    <p className="text-xs text-gray-500">{delivery.items.length} {t('products.title')}</p>
                   </div>
                 </div>
 
@@ -571,7 +571,7 @@ const Deliveries: React.FC = () => {
                   />
                   {showProductDropdown && productSearch && (
                     <div className="absolute z-10 w-full mt-1 bg-white rounded-xl shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
-                      {/* Yangi mahsulot qo'shish tugmasi */}
+                      {/* {t('common.new')} {t('products.title')} {t('common.add')} tugmasi */}
                       <div
                         onClick={() => {
                           setShowNewProductForm(true);
@@ -581,7 +581,7 @@ const Deliveries: React.FC = () => {
                         className="px-4 py-3 hover:bg-indigo-50 cursor-pointer border-b border-gray-200 flex items-center gap-2 text-indigo-600"
                       >
                         <Plus className="w-4 h-4" />
-                        <span className="font-medium">Yangi mahsulot qo'shish: "{productSearch}"</span>
+                        <span className="font-medium">{t('common.new')} {t('products.title')} {t('common.add')}: "{productSearch}"</span>
                       </div>
                       
                       {filteredProducts.length === 0 ? (
@@ -605,11 +605,11 @@ const Deliveries: React.FC = () => {
                   )}
                 </div>
                 
-                {/* Yangi mahsulot formasi */}
+                {/* {t('common.new')} {t('products.title')} formasi */}
                 {showNewProductForm && (
                   <div className="bg-indigo-50 rounded-xl p-4 space-y-3 border border-indigo-200">
                     <div className="flex items-center justify-between">
-                      <h4 className="font-semibold text-indigo-700">Yangi mahsulot</h4>
+                      <h4 className="font-semibold text-indigo-700">{t('common.new')} {t('products.title')}</h4>
                       <button
                         onClick={() => setShowNewProductForm(false)}
                         className="p-1 hover:bg-indigo-100 rounded-lg"
@@ -622,7 +622,7 @@ const Deliveries: React.FC = () => {
                       value={newProductForm.name}
                       onChange={(e) => setNewProductForm({ ...newProductForm, name: e.target.value })}
                       className="w-full px-3 py-2 bg-white border border-indigo-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500"
-                      placeholder="Mahsulot nomi *"
+                      placeholder="{t('products.title')} nomi *"
                     />
                     <input
                       type="text"
@@ -662,7 +662,7 @@ const Deliveries: React.FC = () => {
                       onClick={handleCreateNewProduct}
                       className="w-full py-2 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition-colors"
                     >
-                      Mahsulot yaratish va qo'shish
+                      {t('products.title')} yaratish va {t('common.add')}
                     </button>
                   </div>
                 )}
@@ -709,7 +709,7 @@ const Deliveries: React.FC = () => {
                     </div>
                   ))}
                   <div className="flex justify-between items-center pt-2 border-t border-gray-200">
-                    <span className="font-semibold text-gray-700">Jami:</span>
+                    <span className="font-semibold text-gray-700">{t('common.total')}:</span>
                     <span className="text-lg font-bold text-indigo-600">
                       {formatMoney(calculateTotal())} so'm
                     </span>
@@ -740,7 +740,7 @@ const Deliveries: React.FC = () => {
                 onClick={handleAddDelivery}
                 className="flex-1 px-4 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl font-semibold"
               >
-                Saqlash
+                {t('common.save')}
               </button>
             </div>
           </div>
@@ -751,3 +751,6 @@ const Deliveries: React.FC = () => {
 };
 
 export default Deliveries;
+
+
+

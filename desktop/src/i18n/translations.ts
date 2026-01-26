@@ -39,6 +39,7 @@ export const translations = {
     kg: { cyr: 'кг', lat: 'kg' },
     total: { cyr: 'Жами', lat: 'Jami' },
     all: { cyr: 'Барчаси', lat: 'Barchasi' },
+    description: { cyr: 'Тавсиф', lat: 'Tavsif' },
     notFound: { cyr: 'Топилмади', lat: 'Topilmadi' },
     error: { cyr: 'Хатолик', lat: 'Xatolik' },
     success: { cyr: 'Муваффақиятли', lat: 'Muvaffaqiyatli' },
@@ -51,7 +52,6 @@ export const translations = {
     from: { cyr: 'Дан', lat: 'Dan' },
     to: { cyr: 'Гача', lat: 'Gacha' },
     name: { cyr: 'Номи', lat: 'Nomi' },
-    description: { cyr: 'Тавсиф', lat: 'Tavsif' },
     quantity: { cyr: 'Миқдор', lat: 'Miqdor' },
     price: { cyr: 'Нарх', lat: 'Narx' },
     amount: { cyr: 'Сумма', lat: 'Summa' },
@@ -59,6 +59,20 @@ export const translations = {
     language: { cyr: 'Тил', lat: 'Til' },
     quickSelect: { cyr: 'Тезкор танлаш', lat: 'Tezkor tanlash' },
     clear: { cyr: 'Тозалаш', lat: 'Tozalash' },
+    selected: { cyr: 'Танланган', lat: 'Tanlangan' },
+    day: { cyr: 'Кун', lat: 'Kun' },
+    month: { cyr: 'Ой', lat: 'Oy' },
+    year: { cyr: 'Йил', lat: 'Yil' },
+    new: { cyr: 'Янги', lat: 'Yangi' },
+    count: { cyr: 'Сони', lat: 'Soni' },
+    added: { cyr: 'Қўшилди', lat: "Qo'shildi" },
+    updated: { cyr: 'Янгиланди', lat: 'Yangilandi' },
+    deleted: { cyr: 'Ўчирилди', lat: "O'chirildi" },
+    saved: { cyr: 'Сақланди', lat: 'Saqlandi' },
+    approved: { cyr: 'Тасдиқланди', lat: 'Tasdiqlandi' },
+    rejected: { cyr: 'Рад этилди', lat: 'Rad etildi' },
+    invalid: { cyr: 'Нотўғри', lat: "Noto'g'ri" },
+    noDescription: { cyr: 'Тавсиф йўқ', lat: "Tavsif yo'q" },
   },
 
   // ==================== НАВИГАЦИЯ ====================
@@ -219,10 +233,13 @@ export const translations = {
     editProduct: { cyr: 'Маҳсулотни таҳрирлаш', lat: 'Mahsulotni tahrirlash' },
     deleteProduct: { cyr: 'Маҳсулотни ўчириш', lat: "Mahsulotni o'chirish" },
     productName: { cyr: 'Маҳсулот номи', lat: 'Mahsulot nomi' },
+    purchasePrice: { cyr: 'Тан нархи', lat: 'Tan narxi' },
+    sellingPrice: { cyr: 'Сотиш нархи', lat: 'Sotish narxi' },
+    stock: { cyr: 'Қолдиқ', lat: 'Qoldiq' },
+    totalStock: { cyr: 'Умумий сони', lat: 'Umumiy soni' },
     barcode: { cyr: 'Штрих-код', lat: 'Shtrih-kod' },
     sku: { cyr: 'Артикул', lat: 'Artikul' },
     category: { cyr: 'Категория', lat: 'Kategoriya' },
-    purchasePrice: { cyr: 'Олиш нархи', lat: 'Olish narxi' },
     salePrice: { cyr: 'Сотиш нархи', lat: 'Sotish narxi' },
     wholesalePrice: { cyr: 'Улгуржи нарх', lat: 'Ulgurji narx' },
     minStock: { cyr: 'Минимал захира', lat: 'Minimal zahira' },
@@ -235,6 +252,26 @@ export const translations = {
     confirmDelete: { cyr: 'Маҳсулотни ўчиришни тасдиқлайсизми?', lat: "Mahsulotni o'chirishni tasdiqlaysizmi?" },
     noProducts: { cyr: 'Маҳсулотлар топилмади', lat: 'Mahsulotlar topilmadi' },
     searchProducts: { cyr: 'Маҳсулотларни қидириш...', lat: 'Mahsulotlarni qidirish...' },
+    totalValue: { cyr: 'Умумий қиймат', lat: 'Umumiy qiymat' },
+    additionalInfo: { cyr: 'Қўшимча маълумот...', lat: "Qo'shimcha ma'lumot..." },
+    createCategory: { cyr: 'Категория яратиш', lat: 'Kategoriya yaratish' },
+    editCategory: { cyr: 'Категорияни таҳрирлаш', lat: 'Kategoriyani tahrirlash' },
+    noCategories: { cyr: 'Категориялар йўқ', lat: "Kategoriyalar yo'q" },
+    uncategorized: { cyr: 'Категориясиз', lat: 'Kategoriyasiz' },
+    categoryView: { cyr: 'Категориялар кўриниши', lat: "Kategoriyalar ko'rinishi" },
+    productsInCategory: { cyr: 'та маҳсулот', lat: 'ta mahsulot' },
+    noProductsInCategory: { cyr: 'Бу категорияда маҳсулот йўқ', lat: "Bu kategoriyada mahsulot yo'q" },
+    categoryAdded: { cyr: 'Категория қўшилди', lat: "Kategoriya qo'shildi" },
+    categoryUpdated: { cyr: 'Категория янгиланди', lat: 'Kategoriya yangilandi' },
+    categoryDeleted: { cyr: 'Категория ўчирилди', lat: "Kategoriya o'chirildi" },
+    confirmDeleteCategory: { cyr: 'Категорияни ўчирмоқчимисиз?', lat: "Kategoriyani o'chirmoqchimisiz?" },
+    enterCategoryNameRequired: { cyr: 'Категория номини киритинг', lat: 'Kategoriya nomini kiriting' },
+    enterCategoryName: { cyr: 'Категория номини киритинг...', lat: 'Kategoriya nomini kiriting...' },
+    editProductTitle: { cyr: 'Маҳсулотни таҳрирлаш', lat: 'Mahsulotni tahrirlash' },
+    addProductTitle: { cyr: 'Маҳсулот қўшиш', lat: "Mahsulot qo'shish" },
+    barcodeTitle: { cyr: 'Штрих код', lat: 'Shtrih kod' },
+    barcodeGenerated: { cyr: 'Штрих-код яратилди', lat: 'Shtrih-kod yaratildi' },
+    scanOrEnter: { cyr: 'Сканерланг ёки киритинг', lat: 'Skanerlang yoki kiriting' },
     lowStock: { cyr: 'Кам қолган', lat: 'Kam qolgan' },
   },
 
@@ -248,6 +285,8 @@ export const translations = {
     parentCategory: { cyr: 'Асосий категория', lat: 'Asosiy kategoriya' },
     noCategories: { cyr: 'Категориялар топилмади', lat: 'Kategoriyalar topilmadi' },
     allCategories: { cyr: 'Барча категориялар', lat: 'Barcha kategoriyalar' },
+    enterCategoryName: { cyr: 'Категория номини киритинг...', lat: 'Kategoriya nomini kiriting...' },
+    createCategory: { cyr: 'Категория яратиш', lat: 'Kategoriya yaratish' },
   },
 
 
@@ -340,6 +379,8 @@ export const translations = {
     returnApproved: { cyr: 'Қайтариш тасдиқланди', lat: 'Qaytarish tasdiqlandi' },
     returnRejected: { cyr: 'Қайтариш рад этилди', lat: 'Qaytarish rad etildi' },
     returnDeleted: { cyr: 'Қайтариш ўчирилди', lat: "Qaytarish o'chirildi" },
+    addAtLeastOneProduct: { cyr: 'Камида битта маҳсулот қўшинг', lat: "Kamida bitta mahsulot qo'shing" },
+    enterReason: { cyr: 'Қайтариш сабабини киритинг', lat: 'Qaytarish sababini kiriting' },
     defectiveProduct: { cyr: 'Нуқсонли маҳсулот', lat: 'Nuqsonli mahsulot' },
     wrongProduct: { cyr: 'Нотўғри маҳсулот', lat: "Noto'g'ri mahsulot" },
     customerChangedMind: { cyr: 'Мижоз фикрини ўзгартирди', lat: "Mijoz fikrini o'zgartirdi" },
@@ -413,6 +454,7 @@ export const translations = {
     createBackup: { cyr: 'Захира нусха яратиш', lat: 'Zahira nusxa yaratish' },
     restoreBackup: { cyr: 'Захира нусхадан тиклаш', lat: 'Zahira nusxadan tiklash' },
     settingsSaved: { cyr: 'Созламалар сақланди', lat: 'Sozlamalar saqlandi' },
+    cacheCleared: { cyr: 'Кеш тозаланди', lat: 'Kesh tozalandi' },
   },
 
   // ==================== ҚАРЗЛАР ====================
@@ -464,6 +506,7 @@ export const translations = {
     payment: { cyr: 'Тўлов', lat: "To'lov" },
     debtAddedNote: { cyr: 'Қарз қўшилди', lat: "Qarz qo'shildi" },
     addedBy: { cyr: 'Ким қўшган', lat: "Kim qo'shgan" },
+    newDebt: { cyr: 'Янги қарз', lat: 'Yangi qarz' },
   },
 
   // ==================== КАССИРЛАР ====================
@@ -584,6 +627,8 @@ export const translations = {
     monthlyDeliveries: { cyr: 'Ойлик келишлар', lat: 'Oylik kelishlar' },
     monthlyExpense: { cyr: 'Ойлик харажат', lat: 'Oylik xarajat' },
     searchProducts: { cyr: 'Маҳсулот қидириш...', lat: 'Mahsulot qidirish...' },
+    productAlreadyAdded: { cyr: 'Бу маҳсулот аллақачон қўшилган', lat: "Bu mahsulot allaqachon qo'shilgan" },
+    enterProductName: { cyr: 'Маҳсулот номини киритинг', lat: 'Mahsulot nomini kiriting' },
   },
 
   // ==================== ОМБОРДАГИ МАҲСУЛОТЛАР ====================
@@ -634,6 +679,8 @@ export const translations = {
     maxLength: { cyr: 'Максимал узунлик', lat: 'Maksimal uzunlik' },
     tryAgain: { cyr: 'Қайта уриниб кўринг', lat: "Qayta urinib ko'ring" },
     somethingWentWrong: { cyr: 'Нимадир хато кетди', lat: 'Nimadir xato ketdi' },
+    syncError: { cyr: 'Синхронлаш хатоси', lat: 'Sinxronlash xatosi' },
+    cacheClearError: { cyr: 'Кешни тозалашда хатолик', lat: 'Keshni tozalashda xatolik' },
     insufficientAmount: { cyr: 'Етарли сумма киритилмаган', lat: 'Yetarli summa kiritilmagan' },
     selectCustomer: { cyr: 'Мижозни танланг', lat: 'Mijozni tanlang' },
     invalidCreditAmount: { cyr: 'Кредит суммаси нотўғри', lat: "Kredit summasi noto'g'ri" },
@@ -658,7 +705,7 @@ export function t(
 ): string {
   const keys = key.split('.');
   let result: any = translations;
-  
+
   for (const k of keys) {
     if (result && typeof result === 'object' && k in result) {
       result = result[k];
@@ -667,11 +714,11 @@ export function t(
       return key;
     }
   }
-  
+
   if (result && typeof result === 'object' && lang in result) {
     return result[lang];
   }
-  
+
   console.warn(`Translation not found for language ${lang}: ${key}`);
   return key;
 }

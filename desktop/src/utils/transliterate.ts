@@ -28,6 +28,7 @@ const latToCyr: Record<string, string> = {
   'sh': 'ш', 'Sh': 'Ш', 'ch': 'ч', 'Ch': 'Ч',
   'yo': 'ё', 'Yo': 'Ё', 'yu': 'ю', 'Yu': 'Ю',
   'ya': 'я', 'Ya': 'Я', 'ts': 'ц', 'Ts': 'Ц',
+  'ng': 'нг', 'Ng': 'Нг', 'NG': 'НГ', // ng harfini har doim kirill qilish
   'a': 'а', 'b': 'б', 'v': 'в', 'g': 'г', 'd': 'д',
   'e': 'е', 'f': 'ф', 'h': 'ҳ', 'i': 'и', 'j': 'ж',
   'k': 'к', 'l': 'л', 'm': 'м', 'n': 'н', 'o': 'о',
@@ -53,23 +54,43 @@ export function cyrillicToLatin(text: string): string {
 }
 
 /**
- * Lotin → Kirill
+ * Lotin → Kirill (yaxshilangan versiya)
  */
 export function latinToCyrillic(text: string): string {
   if (!text) return text;
   let result = text;
   
-  // Avval 2 harfli kombinatsiyalarni almashtirish
-  const twoCharCombos = ["o'", "O'", "g'", "G'", 'sh', 'Sh', 'ch', 'Ch', 'yo', 'Yo', 'yu', 'Yu', 'ya', 'Ya', 'ts', 'Ts'];
-  for (const combo of twoCharCombos) {
+  // 1. Avval maxsus kombinatsiyalarni almashtirish (tartib muhim!)
+  const specialCombos = [
+    // Uzun kombinatsiyalar birinchi
+    "o'", "O'", "g'", "G'",
+    'sh', 'Sh', 'SH', 'ch', 'Ch', 'CH',
+    'yo', 'Yo', 'YO', 'yu', 'Yu', 'YU',
+    'ya', 'Ya', 'YA', 'ts', 'Ts', 'TS',
+    'ng', 'Ng', 'NG' // ng har doim kirill
+  ];
+  
+  for (const combo of specialCombos) {
     result = result.split(combo).join(latToCyr[combo] || combo);
   }
   
-  // Keyin 1 harfli
+  // 2. Qolgan s+h va c+h kombinatsiyalarini to'g'ridan-to'g'ri almashtirish
+  // sh → ш (h bilan birga)
+  result = result.replace(/sh/gi, (match) => {
+    return match === 'SH' ? 'Ш' : match === 'Sh' ? 'Ш' : 'ш';
+  });
+  
+  // ch → ч (h bilan birga)  
+  result = result.replace(/ch/gi, (match) => {
+    return match === 'CH' ? 'Ч' : match === 'Ch' ? 'Ч' : 'ч';
+  });
+  
+  // 3. Qolgan yakka harflarni almashtirish
   let finalResult = '';
   for (const char of result) {
     finalResult += latToCyr[char] || char;
   }
+  
   return finalResult;
 }
 
@@ -89,13 +110,53 @@ export function convertToLanguage(text: string, targetLang: 'cyr' | 'lat'): stri
   
   const textIsCyrillic = isCyrillic(text);
   
-  if (targetLang === 'lat' && textIsCyrillic) {
-    return cyrillicToLatin(text);
-  }
-  
+  // Agar target til Kirill va matn Lotin bo'lsa - Kirillga o'tkazish
   if (targetLang === 'cyr' && !textIsCyrillic) {
     return latinToCyrillic(text);
   }
   
+  // Agar target til Lotin va matn Kirill bo'lsa - Lotinga o'tkazish
+  if (targetLang === 'lat' && textIsCyrillic) {
+    return cyrillicToLatin(text);
+  }
+  
   return text;
+}
+
+/**
+ * Test funksiyasi - konsolda sinab ko'rish uchun
+ */
+export function testTransliteration() {
+  const testCases = [
+    'salom', // → салом
+    'shaxs', // → шахс  
+    'choy', // → чой
+    'shopping', // → шоппинг
+    'change', // → чанге
+    'ng harfi', // → нг ҳарфи
+    'Angling', // → Англинг
+    'fishing', // → фишинг
+    'english', // → енглиш
+    'school', // → счоол
+    'machine', // → мачине
+    'teacher', // → теачер
+  ];
+  
+  console.log('=== Transliteratsiya Test ===');
+  testCases.forEach(text => {
+    const result = latinToCyrillic(text);
+    console.log(`${text} → ${result}`);
+  });
+  
+  console.log('\n=== Teskari Test (Kirill → Lotin) ===');
+  const cyrillicTests = ['салом', 'шахс', 'чой'];
+  cyrillicTests.forEach(text => {
+    const result = cyrillicToLatin(text);
+    console.log(`${text} → ${result}`);
+  });
+}
+
+// Agar development rejimda bo'lsa, testni ishga tushirish
+if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
+  (window as any).testTransliteration = testTransliteration;
 }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Settings as SettingsIcon, 
   Store, 
@@ -110,7 +110,7 @@ const Settings: React.FC = () => {
     }
   };
 
-  // Umumiy sozlamalarni saqlash
+  // Umumiy sozlamalarni {t('common.save')}
   const saveGeneralSettings = async () => {
     setSaving(true);
     try {
@@ -144,7 +144,7 @@ const Settings: React.FC = () => {
     }
   };
 
-  // Chek sozlamalarini saqlash
+  // Chek sozlamalarini {t('common.save')}
   const saveReceiptSettings = async () => {
     setSaving(true);
     try {
@@ -204,22 +204,22 @@ const Settings: React.FC = () => {
         toast.error(result.message);
       }
     } catch (error) {
-      toast.error('Sinxronlash xatosi');
+      toast.error(t('errors.syncError'));
     } finally {
       setSyncing(false);
     }
   };
 
-  // Keshni tozalash
+  // Keshni {t('common.clear')}
   const handleClearCache = async () => {
     if (!window.confirm('Barcha keshlangan ma\'lumotlar o\'chiriladi. Davom etasizmi?')) return;
     
     try {
       await clearCache();
-      toast.success('Kesh tozalandi');
+      toast.success(t('settings.cacheCleared'));
       setCacheSize('0 MB');
     } catch (error) {
-      toast.error('Keshni tozalashda xatolik');
+      toast.error(t('errors.cacheClearError'));
     }
   };
 
@@ -316,7 +316,7 @@ const Settings: React.FC = () => {
 
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Kam qolgan mahsulot chegarasi
+                    Kam qolgan {t('products.title')} chegarasi
                   </label>
                   <input
                     type="number"
@@ -329,7 +329,7 @@ const Settings: React.FC = () => {
 
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Avtomatik sinxronizatsiya (soniya)
+                    Avtomatik sinxronizatsiya ({t('common.count')}ya)
                   </label>
                   <input
                     type="number"
@@ -510,7 +510,7 @@ const Settings: React.FC = () => {
                 </div>
                 <div className="border-t border-dashed my-2"></div>
                 <div className="text-xs">
-                  <div>Namuna mahsulot</div>
+                  <div>Namuna {t('products.title')}</div>
                   <div className="flex justify-between">
                     <span>1 x 1,000,000</span>
                     <span>1,000,000</span>
@@ -671,21 +671,21 @@ const Settings: React.FC = () => {
                 </div>
               )}
 
-              {/* Yangilash */}
+              {/* {t('common.new')}lash */}
               {isUpdateAvailable && (
                 <div className="flex items-center justify-between p-4 bg-amber-50 rounded-xl border border-amber-200">
                   <div className="flex items-center gap-3">
                     <RefreshCw className="w-6 h-6 text-amber-600" />
                     <div>
-                      <p className="font-semibold text-gray-900">Yangi versiya mavjud</p>
-                      <p className="text-sm text-gray-600">Ilovani yangilash uchun tugmani bosing</p>
+                      <p className="font-semibold text-gray-900">{t('common.new')} versiya mavjud</p>
+                      <p className="text-sm text-gray-600">Ilovani {t('common.new')}lash uchun tugmani bosing</p>
                     </div>
                   </div>
                   <button
                     onClick={update}
                     className="px-4 py-2 bg-amber-500 text-white rounded-xl font-semibold hover:bg-amber-600 transition-colors"
                   >
-                    Yangilash
+                    {t('common.new')}lash
                   </button>
                 </div>
               )}
@@ -709,20 +709,20 @@ const Settings: React.FC = () => {
                 </button>
               </div>
 
-              {/* Keshni tozalash */}
+              {/* Keshni {t('common.clear')} */}
               <div className="flex items-center justify-between p-4 bg-red-50 rounded-xl border border-red-200">
                 <div className="flex items-center gap-3">
                   <Trash2 className="w-6 h-6 text-red-600" />
                   <div>
-                    <p className="font-semibold text-gray-900">Keshni tozalash</p>
-                    <p className="text-sm text-gray-600">Barcha keshlangan ma'lumotlarni o'chirish</p>
+                    <p className="font-semibold text-gray-900">Keshni {t('common.clear')}</p>
+                    <p className="text-sm text-gray-600">Barcha keshlangan ma'lumotlarni {t('common.delete')}</p>
                   </div>
                 </div>
                 <button
                   onClick={handleClearCache}
                   className="px-4 py-2 bg-red-500 text-white rounded-xl font-semibold hover:bg-red-600 transition-colors"
                 >
-                  Tozalash
+                  {t('common.clear')}
                 </button>
               </div>
             </div>
@@ -754,7 +754,7 @@ const Settings: React.FC = () => {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-emerald-500 mt-1">✓</span>
-                    <span>Avtomatik yangilanadi</span>
+                    <span>Avtomatik {t('common.new')}lanadi</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-emerald-500 mt-1">✓</span>
@@ -772,3 +772,8 @@ const Settings: React.FC = () => {
 };
 
 export default Settings;
+
+
+
+
+

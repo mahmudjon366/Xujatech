@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   BarChart3,
   TrendingUp,
@@ -306,3 +306,5 @@ const Reports: React.FC = () => {
 };
 
 export default Reports;
+
+

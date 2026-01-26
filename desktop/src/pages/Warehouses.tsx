@@ -51,6 +51,35 @@ const Warehouses: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
 
+  // Krill -> Lotin transliteratsiya funksiyasi
+  const transliterateCyrillicToLatin = (text: string): string => {
+    if (!text) return text;
+    const cyrToLat: Record<string, string> = {
+      'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd',
+      'е': 'e', 'ё': 'yo', 'ж': 'j', 'з': 'z', 'и': 'i',
+      'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n',
+      'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't',
+      'у': 'u', 'ф': 'f', 'х': 'x', 'ц': 'ts', 'ч': 'ch',
+      'ш': 'sh', 'щ': 'sh', 'ъ': "'", 'ы': 'i', 'ь': '',
+      'э': 'e', 'ю': 'yu', 'я': 'ya',
+      'ў': "o'", 'қ': 'q', 'ғ': "g'", 'ҳ': 'h',
+      'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D',
+      'Е': 'E', 'Ё': 'Yo', 'Ж': 'J', 'З': 'Z', 'И': 'I',
+      'Й': 'Y', 'К': 'K', 'Л': 'L', 'М': 'M', 'Н': 'N',
+      'О': 'O', 'П': 'P', 'Р': 'R', 'С': 'S', 'Т': 'T',
+      'У': 'U', 'Ф': 'F', 'Х': 'X', 'Ц': 'Ts', 'Ч': 'Ch',
+      'Ш': 'Sh', 'Щ': 'Sh', 'Ъ': "'", 'Ы': 'I', 'Ь': '',
+      'Э': 'E', 'Ю': 'Yu', 'Я': 'Ya',
+      'Ў': "O'", 'Қ': 'Q', 'Ғ': "G'", 'Ҳ': 'H',
+    };
+    
+    let result = '';
+    for (const char of text) {
+      result += cyrToLat[char] || char;
+    }
+    return result;
+  };
+
   // Modal states
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
@@ -206,7 +235,7 @@ const Warehouses: React.FC = () => {
   // Category management functions
   const handleAddCategory = async () => {
     if (!newCategoryName.trim()) {
-      toast.error('Kategoriya nomini kiriting');
+      toast.error(t('products.enterCategoryNameRequired'));
       return;
     }
     try {
@@ -221,7 +250,7 @@ const Warehouses: React.FC = () => {
       });
       const data = await response.json();
       if (data.success) {
-        toast.success('Kategoriya qo\'shildi');
+        toast.success(t('products.categoryAdded'));
         setNewCategoryName('');
         setShowAddCategoryInput(false);
         loadCategories();
@@ -229,10 +258,10 @@ const Warehouses: React.FC = () => {
           setForm({ ...form, category_id: data.data._id });
         }
       } else {
-        toast.error(data.message || 'Xatolik');
+        toast.error(data.message || t('common.error'));
       }
     } catch (error) {
-      toast.error('Xatolik yuz berdi');
+      toast.error(t('errors.somethingWentWrong'));
     }
   };
 
@@ -250,21 +279,21 @@ const Warehouses: React.FC = () => {
       });
       const data = await response.json();
       if (data.success) {
-        toast.success('Kategoriya yangilandi');
+        toast.success(t('products.categoryUpdated'));
         setShowEditCategoryModal(false);
         setEditingCategory(null);
         setNewCategoryName('');
         loadCategories();
       } else {
-        toast.error(data.message || 'Xatolik');
+        toast.error(data.message || t('common.error'));
       }
     } catch (error) {
-      toast.error('Xatolik yuz berdi');
+      toast.error(t('errors.somethingWentWrong'));
     }
   };
 
   const handleDeleteCategory = async (categoryId: string) => {
-    if (!window.confirm('Kategoriyani o\'chirmoqchimisiz?')) return;
+    if (!window.confirm(t('products.confirmDeleteCategory'))) return;
     try {
       const token = localStorage.getItem('accessToken');
       const response = await fetch(`/api/categories/${categoryId}`, {
@@ -273,23 +302,23 @@ const Warehouses: React.FC = () => {
       });
       const data = await response.json();
       if (data.success) {
-        toast.success('Kategoriya o\'chirildi');
+        toast.success(t('products.categoryDeleted'));
         if (form.category_id === categoryId) {
           setForm({ ...form, category_id: '' });
         }
         loadCategories();
       } else {
-        toast.error(data.message || 'Xatolik');
+        toast.error(data.message || t('common.error'));
       }
     } catch (error) {
-      toast.error('Xatolik yuz berdi');
+      toast.error(t('errors.somethingWentWrong'));
     }
   };
 
   const generateBarcode = () => {
     const barcode = Date.now().toString();
     setForm({ ...form, barcode });
-    toast.success('Shtrix-kod yaratildi');
+    toast.success(t('products.barcodeGenerated'));
   };
 
   const openBarcodeScanner = (target: 'add' | 'edit') => {
@@ -315,7 +344,7 @@ const Warehouses: React.FC = () => {
 
   const handleAddProduct = async () => {
     if (!form.name || (!form.selling_price_uzs && !form.selling_price_usd)) {
-      toast.error("Mahsulot nomi va narxi kiritilishi shart");
+      toast.error(t('errors.fillRequired'));
       return;
     }
     const barcodeToUse = form.barcode || Date.now().toString();
@@ -344,7 +373,7 @@ const Warehouses: React.FC = () => {
       });
       const data = await response.json();
       if (data.success) {
-        toast.success("Mahsulot omborga qo'shildi");
+        toast.success(t('warehouses.productAdded'));
         setShowAddModal(false);
         resetForm();
         loadProducts();
@@ -358,7 +387,7 @@ const Warehouses: React.FC = () => {
 
   const handleEditProduct = async () => {
     if (!editingProduct || !form.name || (!form.selling_price_uzs && !form.selling_price_usd)) {
-      toast.error("Mahsulot nomi va narxi kiritilishi shart");
+      toast.error(t('errors.fillRequired'));
       return;
     }
     const finalCostPrice = parseFloat(form.cost_price_uzs) || 0;
@@ -386,7 +415,7 @@ const Warehouses: React.FC = () => {
       });
       const data = await response.json();
       if (data.success) {
-        toast.success("Mahsulot yangilandi");
+        toast.success(t('warehouses.productUpdated'));
         setShowEditModal(false);
         setEditingProduct(null);
         resetForm();
@@ -400,7 +429,7 @@ const Warehouses: React.FC = () => {
   };
 
   const handleDeleteProduct = async (product: WarehouseProduct) => {
-    if (!window.confirm(`"${convertToLanguage(product.name, language)}" - o'chirmoqchimisiz?`)) return;
+    if (!window.confirm(`"${convertToLanguage(product.name, language)}" - ${t('products.confirmDelete')}`)) return;
     try {
       const token = localStorage.getItem('accessToken');
       const response = await fetch(`/api/warehouses/products/${product._id}`, {
@@ -409,7 +438,7 @@ const Warehouses: React.FC = () => {
       });
       const data = await response.json();
       if (data.success) {
-        toast.success("Mahsulot o'chirildi");
+        toast.success(t('warehouses.productDeleted'));
         loadProducts();
       } else {
         toast.error(data.message || t('common.error'));
@@ -473,7 +502,7 @@ const Warehouses: React.FC = () => {
       <div className="flex items-center justify-between mb-3">
         <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
           <Tag className="w-4 h-4 text-emerald-500" />
-          Kategoriya
+          {t('categories.categoryName')}
         </label>
         {form.category_id && (
           <button
@@ -481,14 +510,14 @@ const Warehouses: React.FC = () => {
             onClick={() => setForm({ ...form, category_id: '' })}
             className="text-xs text-red-500 hover:text-red-600 font-medium"
           >
-            Tozalash
+            {t('common.clear')}
           </button>
         )}
       </div>
 
       {form.category_id && (
         <div className="mb-3 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-xl">
-          <span className="text-sm text-gray-600">Tanlangan: </span>
+          <span className="text-sm text-gray-600">{t('common.selected')}: </span>
           <span className="text-sm font-semibold text-emerald-700">
             {categories.find(c => c._id === form.category_id)?.name || '—'}
           </span>
@@ -497,7 +526,7 @@ const Warehouses: React.FC = () => {
 
       <div className="space-y-2 max-h-40 overflow-y-auto mb-3">
         {categories.length === 0 ? (
-          <p className="text-sm text-gray-400 text-center py-4">Kategoriyalar yo'q</p>
+          <p className="text-sm text-gray-400 text-center py-4">{t('categories.noCategories')}</p>
         ) : (
           categories.map((cat) => (
             <div
@@ -552,7 +581,7 @@ const Warehouses: React.FC = () => {
             onChange={(e) => setNewCategoryName(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleAddCategory()}
             className="flex-1 px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500"
-            placeholder="Kategoriya nomi..."
+            placeholder={t('categories.enterCategoryName')}
             autoFocus
           />
           <button
@@ -577,7 +606,7 @@ const Warehouses: React.FC = () => {
           className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-dashed border-gray-300 rounded-xl text-sm font-medium text-gray-500 hover:border-emerald-400 hover:text-emerald-600 hover:bg-emerald-50 transition-all"
         >
           <Plus className="w-4 h-4" />
-          Kategoriya yaratish
+          {t('categories.createCategory')}
         </button>
       )}
     </div>
@@ -774,7 +803,7 @@ const Warehouses: React.FC = () => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowAddModal(false)}>
           <div className="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200" onClick={(e) => e.stopPropagation()}>
             <div className="p-6 flex justify-between items-center bg-gradient-to-r from-emerald-500 to-teal-600">
-              <h3 className="text-xl font-bold text-white">Omborga mahsulot qo'shish</h3>
+              <h3 className="text-xl font-bold text-white">{t('warehouses.title')} {t('warehouses.addProduct')}</h3>
               <button onClick={() => setShowAddModal(false)} className="p-2 hover:bg-white/20 rounded-xl transition-colors">
                 <X className="w-5 h-5 text-white" />
               </button>
@@ -785,25 +814,49 @@ const Warehouses: React.FC = () => {
 
               {/* Product Name */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Mahsulot nomi *</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('products.productName')} *</label>
                 <input
                   type="text"
                   value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setForm({ ...form, name: value });
+                    // Krill alifbosida yozilgan matnni avtomatik lotin alifbosiga o'tkazish
+                    if (value && /[а-яёўқғҳА-ЯЁЎҚҒҲ]/.test(value)) {
+                      const convertedValue = transliterateCyrillicToLatin(value);
+                      if (convertedValue !== value) {
+                        setTimeout(() => {
+                          setForm(prev => ({ ...prev, name: convertedValue }));
+                        }, 200);
+                      }
+                    }
+                  }}
                   className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
-                  placeholder="Mahsulot nomini kiriting"
+                  placeholder={t('products.enterProductName')}
                 />
               </div>
 
               {/* Description */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Tavsif</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('common.description')}</label>
                 <textarea
                   value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setForm({ ...form, description: value });
+                    // Krill alifbosida yozilgan matnni avtomatik lotin alifbosiga o'tkazish
+                    if (value && /[а-яёўқғҳА-ЯЁЎҚҒҲ]/.test(value)) {
+                      const convertedValue = transliterateCyrillicToLatin(value);
+                      if (convertedValue !== value) {
+                        setTimeout(() => {
+                          setForm(prev => ({ ...prev, description: convertedValue }));
+                        }, 200);
+                      }
+                    }
+                  }}
                   className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all resize-none"
                   rows={2}
-                  placeholder="Qo'shimcha ma'lumot..."
+                  placeholder={t('products.additionalInfo')}
                 />
               </div>
 

@@ -46,12 +46,13 @@ const cyrToLatMap: Record<string, string> = {
 const latToCyrMap: Record<string, string> = {
   "O'": 'Ў', "o'": 'ў',
   "G'": 'Ғ', "g'": 'ғ',
-  'Sh': 'Ш', 'sh': 'ш',
-  'Ch': 'Ч', 'ch': 'ч',
-  'Yo': 'Ё', 'yo': 'ё',
-  'Yu': 'Ю', 'yu': 'ю',
-  'Ya': 'Я', 'ya': 'я',
-  'Ts': 'Ц', 'ts': 'ц',
+  'Sh': 'Ш', 'sh': 'ш', 'SH': 'Ш',
+  'Ch': 'Ч', 'ch': 'ч', 'CH': 'Ч',
+  'Yo': 'Ё', 'yo': 'ё', 'YO': 'Ё',
+  'Yu': 'Ю', 'yu': 'ю', 'YU': 'Ю',
+  'Ya': 'Я', 'ya': 'я', 'YA': 'Я',
+  'Ts': 'Ц', 'ts': 'ц', 'TS': 'Ц',
+  'Ng': 'Нг', 'ng': 'нг', 'NG': 'НГ', // ng har doim kirill
   'A': 'А', 'a': 'а',
   'B': 'Б', 'b': 'б',
   'V': 'В', 'v': 'в',
@@ -87,15 +88,35 @@ function cyrillicToLatin(text: string): string {
   return result;
 }
 
-// Lotin -> Kirill transliteratsiya
+// Lotin -> Kirill transliteratsiya (yaxshilangan)
 function latinToCyrillic(text: string): string {
   let result = text;
-  // Avval ikki harfli kombinatsiyalarni almashtirish
-  const twoCharPatterns = ["O'", "o'", "G'", "g'", 'Sh', 'sh', 'Ch', 'ch', 'Yo', 'yo', 'Yu', 'yu', 'Ya', 'ya', 'Ts', 'ts'];
-  for (const pattern of twoCharPatterns) {
-    result = result.split(pattern).join(latToCyrMap[pattern] || pattern);
+  
+  // 1. Avval maxsus kombinatsiyalarni almashtirish (tartib muhim!)
+  const specialCombos = [
+    "O'", "o'", "G'", "g'",
+    'Sh', 'sh', 'SH', 'Ch', 'ch', 'CH',
+    'Yo', 'yo', 'YO', 'Yu', 'yu', 'YU',
+    'Ya', 'ya', 'YA', 'Ts', 'ts', 'TS',
+    'Ng', 'ng', 'NG' // ng har doim kirill
+  ];
+  
+  for (const combo of specialCombos) {
+    result = result.split(combo).join(latToCyrMap[combo] || combo);
   }
-  // Keyin bir harfli
+  
+  // 2. Qolgan s+h va c+h kombinatsiyalarini to'g'ridan-to'g'ri almashtirish
+  // sh → ш (h bilan birga)
+  result = result.replace(/sh/gi, (match) => {
+    return match === 'SH' ? 'Ш' : match === 'Sh' ? 'Ш' : 'ш';
+  });
+  
+  // ch → ч (h bilan birga)  
+  result = result.replace(/ch/gi, (match) => {
+    return match === 'CH' ? 'Ч' : match === 'Ch' ? 'Ч' : 'ч';
+  });
+  
+  // 3. Qolgan yakka harflarni almashtirish
   let finalResult = '';
   for (const char of result) {
     finalResult += latToCyrMap[char] ?? char;
@@ -123,6 +144,7 @@ export function transliterate(text: string, targetLang: Language): string {
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
+  forceSetCyrillic: () => void;
   t: (key: string) => string;
   tr: (text: string) => string; // Transliteratsiya funksiyasi
   languageName: string;
@@ -141,7 +163,12 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   // Asosiy til - Kirill
   const [language, setLanguageState] = useState<Language>(() => {
     const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    return (saved === 'lat' ? 'lat' : 'cyr') as Language;
+    // Agar saqlangan til yo'q bo'lsa yoki noto'g'ri bo'lsa, Kirill ni default qilib qo'yamiz
+    if (!saved || (saved !== 'lat' && saved !== 'cyr')) {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, 'cyr');
+      return 'cyr';
+    }
+    return saved as Language;
   });
 
   useEffect(() => {
@@ -152,6 +179,12 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
+  };
+
+  // Tilni Kirillga majburan o'rnatish funksiyasi
+  const forceSetCyrillic = () => {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, 'cyr');
+    setLanguageState('cyr');
   };
 
   const t = (key: string): string => {
@@ -166,6 +199,7 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   const value: LanguageContextType = {
     language,
     setLanguage,
+    forceSetCyrillic,
     t,
     tr,
     languageName: getLanguageName(language),

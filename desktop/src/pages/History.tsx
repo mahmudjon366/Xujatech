@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   History as HistoryIcon,
   Search,
@@ -440,11 +440,11 @@ const History: React.FC = () => {
                         </div>
                         <div className="text-right">
                           <p className="text-lg font-bold text-gray-900">{formatMoney(sale.totalAmount)} so'm</p>
-                          <p className="text-xs text-gray-500">{sale.items.length} ta mahsulot</p>
+                          <p className="text-xs text-gray-500">{sale.items.length} ta {t('products.title')}</p>
                         </div>
                       </div>
                       
-                      {/* Mahsulotlar */}
+                      {/* {t('products.title')}lar */}
                       <div className="mt-3 pl-13 space-y-1">
                         {sale.items.slice(0, 3).map((item, idx) => (
                           <div key={idx} className="flex justify-between text-sm">
@@ -455,7 +455,7 @@ const History: React.FC = () => {
                           </div>
                         ))}
                         {sale.items.length > 3 && (
-                          <p className="text-xs text-gray-400">+{sale.items.length - 3} ta mahsulot</p>
+                          <p className="text-xs text-gray-400">+{sale.items.length - 3} ta {t('products.title')}</p>
                         )}
                       </div>
                     </div>
@@ -564,3 +564,5 @@ const History: React.FC = () => {
 };
 
 export default History;
+
+

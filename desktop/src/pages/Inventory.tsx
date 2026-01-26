@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useLanguage } from '../i18n';
 
 const Inventory: React.FC = () => {
@@ -15,3 +15,5 @@ const Inventory: React.FC = () => {
 };
 
 export default Inventory;
+
+

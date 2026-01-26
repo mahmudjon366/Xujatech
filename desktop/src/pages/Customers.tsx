@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Users, UserPlus, Search, Phone, Edit, Trash2, X, DollarSign, MapPin, TrendingUp } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useLanguage } from '../i18n';
@@ -588,3 +588,5 @@ const Customers: React.FC = () => {
 };
 
 export default Customers;
+
+

@@ -47,8 +47,8 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
   const dispatch = useDispatch();
   const { cart, totalAmount } = useSelector((state: RootState) => state.pos);
   const { isOnline } = useSelector((state: RootState) => state.sync);
-  const { t, language } = useLanguage();
-  
+  const { t, language, setLanguage } = useLanguage();
+
   const [showScanner, setShowScanner] = useState(false);
   const [showSavedReceipts, setShowSavedReceipts] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
@@ -94,15 +94,15 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
    */
   const handleScan = async (code: string) => {
     setShowScanner(false);
-    
+
     if (!code?.trim()) {
       toast.error(t('pos.productNotFound'));
       return;
     }
-    
+
     // Mahsulotni qidirish
     const result = await handleScanResult(code);
-    
+
     if (result.found) {
       // Mahsulot topildi — chekka qo'shish
       addProductToCart(result.product);
@@ -116,15 +116,15 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
   // Mahsulotni savatga qo'shish
   const addProductToCart = (product: { id: string; barcode: string; name: string; sellingPrice: number; currentStock: number }) => {
     const existingItem = cart.find((item) => item.productId === product.id);
-    
+
     if (existingItem) {
       if (existingItem.quantity >= product.currentStock) {
         toast.error(t('pos.insufficientStock'));
         return;
       }
-      dispatch(updateCartItemQuantity({ 
-        id: existingItem.id, 
-        quantity: existingItem.quantity + 1 
+      dispatch(updateCartItemQuantity({
+        id: existingItem.id,
+        quantity: existingItem.quantity + 1
       }));
     } else {
       if (product.currentStock < 1) {
@@ -149,7 +149,7 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
     setLoading(true);
     try {
       let allProducts: any[] = [];
-      
+
       if (isOnline) {
         // Internet bor - MongoDB dan olish
         allProducts = await apiService.getProducts('');
@@ -165,11 +165,11 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
           current_stock: p.current_stock,
         }));
       }
-      
+
       if (query && query.trim()) {
         // Kod bo'yicha qisman moslik
         const q = query.trim().toLowerCase();
-        const filtered = allProducts.filter(p => 
+        const filtered = allProducts.filter(p =>
           p.barcode?.toLowerCase().includes(q) ||
           p.name?.toLowerCase().includes(q)
         );
@@ -203,7 +203,7 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
     }
 
     setSending(true);
-    
+
     try {
       // Chek obyektini shakllantirish
       const receipt: SavedReceipt = {
@@ -239,7 +239,7 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
             },
             body: JSON.stringify(receipt),
           });
-          
+
           if (response.ok) {
             await offlineStorage.markSavedReceiptAsSynced(receipt.id);
             toast.success(t('pos.receiptSaved'));
@@ -257,7 +257,7 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
       // Savatni tozalash
       dispatch(clearCart());
       loadSavedReceiptsCount();
-      
+
     } catch (error) {
       console.error('Chek saqlash xatosi:', error);
       toast.error(t('errors.somethingWentWrong'));
@@ -272,7 +272,7 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
     if (!item) return;
 
     const newQuantity = item.quantity + delta;
-    
+
     if (newQuantity <= 0) {
       dispatch(removeFromCart(itemId));
     } else {
@@ -300,6 +300,14 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            {/* Til almashtirish tugmasi */}
+            <button
+              onClick={() => setLanguage(language === 'lat' ? 'cyr' : 'lat')}
+              className="p-2 bg-white/20 rounded-xl text-white text-xs font-bold"
+              title={language === 'lat' ? 'Кирилл' : 'Lotin'}
+            >
+              {language === 'lat' ? 'Кир' : 'Лат'}
+            </button>
             {/* Saqlangan cheklar tugmasi */}
             <button
               onClick={() => setShowSavedReceipts(true)}
@@ -359,7 +367,7 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
-                  
+
                   <div className="flex items-center justify-between">
                     {/* Miqdor boshqaruvi */}
                     <div className="flex items-center gap-2">
@@ -379,7 +387,7 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
                         <Plus className="w-4 h-4" />
                       </button>
                     </div>
-                    
+
                     {/* Narx */}
                     <div className="text-right">
                       <p className="font-bold text-gray-900">
@@ -465,11 +473,11 @@ const MobilePOS: React.FC<MobilePOSProps> = ({ cashierId, cashierName }) => {
 
       {/* Qidiruv modali */}
       {showSearch && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/50 z-50 flex items-end"
           onClick={() => setShowSearch(false)}
         >
-          <div 
+          <div
             className="bg-white rounded-t-3xl w-full max-h-[80vh] overflow-hidden animate-slideUp"
             onClick={(e) => e.stopPropagation()}
           >

@@ -139,7 +139,7 @@ const Products: React.FC = () => {
           setTimeout(() => { osc.stop(); ctx.close(); }, 100);
         } catch {}
         
-        toast.success(`Shtrix-kod: ${barcode}`, { duration: 2000 });
+        toast.success(`${t('products.barcode')}: ${barcode}`, { duration: 2000 });
       }
     }
   };
@@ -227,7 +227,7 @@ const Products: React.FC = () => {
   // Добавить категорию
   const handleAddCategory = async () => {
     if (!newCategoryName.trim()) {
-      toast.error('Kategoriya nomini kiriting');
+      toast.error(t('products.enterCategoryNameRequired'));
       return;
     }
 
@@ -244,7 +244,7 @@ const Products: React.FC = () => {
       const data = await response.json();
 
       if (data.success) {
-        toast.success('Kategoriya qo\'shildi');
+        toast.success(t('products.categoryAdded'));
         setNewCategoryName('');
         setShowAddCategoryInput(false);
         loadCategories();
@@ -277,7 +277,7 @@ const Products: React.FC = () => {
       const data = await response.json();
 
       if (data.success) {
-        toast.success('Kategoriya yangilandi');
+        toast.success(t('products.categoryUpdated'));
         setShowEditCategoryModal(false);
         setEditingCategory(null);
         setNewCategoryName('');
@@ -292,7 +292,7 @@ const Products: React.FC = () => {
 
   // Удалить категорию
   const handleDeleteCategory = async (categoryId: string) => {
-    if (!window.confirm('Kategoriyani o\'chirmoqchimisiz?')) return;
+    if (!window.confirm(t('products.confirmDeleteCategory'))) return;
 
     try {
       const token = localStorage.getItem('accessToken');
@@ -303,7 +303,7 @@ const Products: React.FC = () => {
       const data = await response.json();
 
       if (data.success) {
-        toast.success('Kategoriya o\'chirildi');
+        toast.success(t('products.categoryDeleted'));
         if (form.category_id === categoryId) {
           setForm({ ...form, category_id: '' });
         }
@@ -350,10 +350,10 @@ const Products: React.FC = () => {
       }));
       
       // Natijani ko'rsatish
-      toast.success(`Shtrix-kod: ${barcode}`, { duration: 3000 });
+      toast.success(`${t('products.barcode')}: ${barcode}`, { duration: 3000 });
     } else if (editingProduct) {
       setEditingProduct({ ...editingProduct, barcode });
-      toast.success(`Shtrix-kod: ${barcode}`);
+      toast.success(`${t('products.barcode')}: ${barcode}`);
     }
   };
 
@@ -532,7 +532,7 @@ const Products: React.FC = () => {
 
   // Mahsulotlarni kategoriyalar bo'yicha guruhlash (faqat kategoriyalar ko'rsatish uchun)
   const groupedProducts = filteredProducts.reduce((groups, product) => {
-    const categoryName = product.categoryId?.name || 'Kategoriyasiz';
+    const categoryName = product.categoryId?.name || t('products.uncategorized');
     const categoryId = product.categoryId?._id || 'no-category';
     
     if (!groups[categoryId]) {
@@ -548,7 +548,7 @@ const Products: React.FC = () => {
   }, {} as Record<string, { categoryName: string; categoryId: string; products: Product[] }>);
 
   const categoryGroups = Object.values(groupedProducts).sort((a, b) => {
-    // "Kategoriyasiz" ni oxirga qo'yish
+    // t('products.uncategorized') ni oxirga qo'yish
     if (a.categoryId === 'no-category') return 1;
     if (b.categoryId === 'no-category') return -1;
     return a.categoryName.localeCompare(b.categoryName);
@@ -579,7 +579,7 @@ const Products: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={selectedCategory ? "Mahsulotlarni qidirish..." : t('products.title')}
+              placeholder={selectedCategory ? t('products.searchProducts') : t('products.title')}
               className="w-full pl-10 pr-4 py-2.5 bg-gray-100/80 border-0 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500/50 focus:bg-white transition-all duration-200 placeholder:text-gray-400"
             />
           </div>
@@ -592,7 +592,7 @@ const Products: React.FC = () => {
             className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl text-sm font-semibold hover:from-emerald-600 hover:to-teal-700 transition-all duration-200 shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5 active:scale-95"
           >
             <Plus className="w-4 h-4" />
-            <span className="hidden sm:inline">Kategoriya</span>
+            <span className="hidden sm:inline">{t('products.category')}</span>
           </button>
         </div>
       </div>
@@ -646,7 +646,7 @@ const Products: React.FC = () => {
                 <Box className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
               <div>
-                <p className="text-[10px] sm:text-xs text-cyan-100 font-medium">Umumiy soni</p>
+                <p className="text-[10px] sm:text-xs text-cyan-100 font-medium">{t('products.totalStock')}</p>
                 <p className="text-lg sm:text-xl font-bold text-white tracking-tight">{totalStock.toLocaleString()}</p>
               </div>
             </div>
@@ -675,7 +675,7 @@ const Products: React.FC = () => {
             <p className="mt-4 text-gray-500 font-medium">{t('common.loading')}...</p>
           </div>
         ) : !selectedCategory ? (
-          // Kategoriyalar ko'rinishi
+          // {t('products.categoryView')}
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {categoryGroups.map((group) => (
@@ -697,11 +697,11 @@ const Products: React.FC = () => {
                   
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-500">Mahsulotlar:</span>
-                      <span className="text-sm font-semibold text-gray-900">{group.products.length} ta</span>
+                      <span className="text-sm text-gray-500">{t('products.title')}:</span>
+                      <span className="text-sm font-semibold text-gray-900">{group.products.length} {t('products.productsInCategory')}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-500">Umumiy qiymat:</span>
+                      <span className="text-sm text-gray-500">{t('products.totalValue')}:</span>
                       <span className="text-sm font-bold text-emerald-600">
                         {group.products.reduce((sum, p) => sum + (p.sellingPrice * p.currentStock), 0).toLocaleString()}
                       </span>
@@ -722,7 +722,7 @@ const Products: React.FC = () => {
             <div className="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
               <Package className="w-10 h-10 text-gray-300" />
             </div>
-            <p className="text-gray-500 font-medium">Bu kategoriyada mahsulot yo'q</p>
+            <p className="text-gray-500 font-medium">{t('products.noProductsInCategory')}</p>
           </div>
         ) : (
           // Tanlangan kategoriya mahsulotlari
@@ -733,7 +733,7 @@ const Products: React.FC = () => {
                   <Tag className="w-6 h-6" />
                   <h2 className="text-xl font-bold">
                     {convertToLanguage(
-                      categoryGroups.find(g => g.categoryId === selectedCategory)?.categoryName || 'Kategoriyasiz',
+                      categoryGroups.find(g => g.categoryId === selectedCategory)?.categoryName || t('products.uncategorized'),
                       language
                     )}
                   </h2>
@@ -750,12 +750,12 @@ const Products: React.FC = () => {
                   className="flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-xl transition-all duration-200 text-sm font-semibold"
                 >
                   <Plus className="w-4 h-4" />
-                  Mahsulot qo'shish
+                  {t('products.addProduct')}
                 </button>
               </div>
               <p className="text-emerald-100">
-                {displayProducts.length} ta mahsulot • 
-                Jami: {displayProducts.reduce((sum, p) => sum + (p.sellingPrice * p.currentStock), 0).toLocaleString()} so'm
+                {displayProducts.length} {t('products.productsInCategory')} • 
+                {t('common.total')}: {displayProducts.reduce((sum, p) => sum + (p.sellingPrice * p.currentStock), 0).toLocaleString()} {t('common.sum')}
               </p>
             </div>
 
@@ -773,16 +773,16 @@ const Products: React.FC = () => {
                   
                   <div className="mb-3">
                     <h4 className="font-semibold text-gray-900 text-sm mb-1 line-clamp-2">{convertToLanguage(product.name, language)}</h4>
-                    <p className="text-xs text-gray-500">{product.description || 'Tavsif yo\'q'}</p>
+                    <p className="text-xs text-gray-500">{product.description || t('common.noDescription')}</p>
                   </div>
 
                   <div className="space-y-2 mb-4">
                     <div className="flex justify-between items-center">
-                      <span className="text-xs text-gray-500">Tan narxi:</span>
+                      <span className="text-xs text-gray-500">{t('products.purchasePrice')}:</span>
                       <span className="text-sm font-semibold text-orange-600">{product.purchasePrice.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-xs text-gray-500">Sotish narxi:</span>
+                      <span className="text-xs text-gray-500">{t('products.sellingPrice')}:</span>
                       <span className="text-sm font-bold text-gray-900">{product.sellingPrice.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between items-center">
@@ -790,7 +790,7 @@ const Products: React.FC = () => {
                       <span className="text-sm font-semibold text-blue-600">${(product.sellingPrice / usdRate).toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-xs text-gray-500">Qoldiq:</span>
+                      <span className="text-xs text-gray-500">{t('products.stock')}:</span>
                       <span className={`text-sm font-semibold ${
                         product.currentStock < 0
                           ? 'text-red-600'
@@ -802,7 +802,7 @@ const Products: React.FC = () => {
                       </span>
                     </div>
                     <div className="flex justify-between items-center pt-1 border-t border-gray-200">
-                      <span className="text-xs text-gray-500">Jami qiymat:</span>
+                      <span className="text-xs text-gray-500">{t('products.totalValue')}:</span>
                       <span className="text-sm font-bold text-purple-600">
                         {(product.sellingPrice * product.currentStock).toLocaleString()}
                       </span>
@@ -816,7 +816,7 @@ const Products: React.FC = () => {
                         setShowBarcodeModal(true);
                       }}
                       className="flex-1 p-2 text-purple-600 bg-purple-50 rounded-lg hover:bg-purple-100 transition-all duration-200 hover:scale-105 flex items-center justify-center"
-                      title="Shtrix kod chiqarish"
+                      title={t('products.barcodeTitle')}
                     >
                       <Printer className="w-4 h-4" />
                     </button>
@@ -847,21 +847,21 @@ const Products: React.FC = () => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowAddCategoryModal(false)}>
           <div className="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200" onClick={(e) => e.stopPropagation()}>
             <div className="p-6 flex justify-between items-center bg-gradient-to-r from-emerald-500 to-teal-600">
-              <h3 className="text-xl font-bold text-white">Kategoriya qo'shish</h3>
+              <h3 className="text-xl font-bold text-white">{t('products.addCategory')}</h3>
               <button onClick={() => setShowAddCategoryModal(false)} className="p-2 hover:bg-white/20 rounded-xl transition-colors">
                 <X className="w-5 h-5 text-white" />
               </button>
             </div>
             <div className="p-6">
               <div className="mb-4">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Kategoriya nomi *</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('products.categoryName')} *</label>
                 <input
                   type="text"
                   value={newCategoryName}
                   onChange={(e) => setNewCategoryName(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleAddCategory()}
                   className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
-                  placeholder="Kategoriya nomini kiriting..."
+                  placeholder={t('products.enterCategoryName')}
                   autoFocus
                 />
               </div>
@@ -871,7 +871,7 @@ const Products: React.FC = () => {
                 onClick={() => setShowAddCategoryModal(false)} 
                 className="flex-1 px-4 py-3 text-gray-700 bg-white rounded-xl hover:bg-gray-100 font-semibold transition-all border border-gray-200"
               >
-                Bekor qilish
+                {t('common.cancel')}
               </button>
               <button 
                 onClick={() => {
@@ -880,7 +880,7 @@ const Products: React.FC = () => {
                 }} 
                 className="flex-1 px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold hover:from-emerald-600 hover:to-teal-700 transition-all shadow-lg shadow-emerald-500/25"
               >
-                Qo'shish
+                {t('common.add')}
               </button>
             </div>
           </div>
@@ -892,7 +892,7 @@ const Products: React.FC = () => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowAddModal(false)}>
           <div className="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200" onClick={(e) => e.stopPropagation()}>
             <div className="p-6 flex justify-between items-center bg-gradient-to-r from-emerald-500 to-teal-600">
-              <h3 className="text-xl font-bold text-white">Mahsulot qo'shish</h3>
+              <h3 className="text-xl font-bold text-white">{t('products.addProductTitle')}</h3>
               <button onClick={() => setShowAddModal(false)} className="p-2 hover:bg-white/20 rounded-xl transition-colors">
                 <X className="w-5 h-5 text-white" />
               </button>
@@ -911,14 +911,14 @@ const Products: React.FC = () => {
                       onClick={() => setForm({ ...form, category_id: '' })}
                       className="text-xs text-red-500 hover:text-red-600 font-medium"
                     >
-                      Tozalash
+                      {t('common.clear')}
                     </button>
                   )}
                 </div>
 
                 {form.category_id && (
                   <div className="mb-3 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-xl">
-                    <span className="text-sm text-gray-600">Tanlangan: </span>
+                    <span className="text-sm text-gray-600">{t('common.selected')}: </span>
                     <span className="text-sm font-semibold text-emerald-700">
                       {categories.find(c => c._id === form.category_id)?.name || '—'}
                     </span>
@@ -928,7 +928,7 @@ const Products: React.FC = () => {
                 {/* Список категорий */}
                 <div className="space-y-2 max-h-40 overflow-y-auto mb-3">
                   {categories.length === 0 ? (
-                    <p className="text-sm text-gray-400 text-center py-4">Kategoriyalar yo'q</p>
+                    <p className="text-sm text-gray-400 text-center py-4">{t('products.noCategories')}</p>
                   ) : (
                     categories.map((cat) => (
                       <div
@@ -984,7 +984,7 @@ const Products: React.FC = () => {
                       onChange={(e) => setNewCategoryName(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleAddCategory()}
                       className="flex-1 px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
-                      placeholder="Kategoriya nomi..."
+                      placeholder="{t('products.enterCategoryName')}"
                       autoFocus
                     />
                     <button
@@ -1009,7 +1009,7 @@ const Products: React.FC = () => {
                     className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-dashed border-gray-300 rounded-xl text-sm font-medium text-gray-500 hover:border-emerald-400 hover:text-emerald-600 hover:bg-emerald-50 transition-all"
                   >
                     <Plus className="w-4 h-4" />
-                    Kategoriya yaratish
+                    {t('products.createCategory')}
                   </button>
                 )}
               </div>
@@ -1025,19 +1025,19 @@ const Products: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Tavsif</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('common.description')}</label>
                 <textarea
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all resize-none"
                   rows={2}
-                  placeholder="Qo'shimcha ma'lumot..."
+                  placeholder={t('products.additionalInfo')}
                 />
               </div>
               {/* Штрих-код */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1">
-                  <Hash className="w-4 h-4" /> Shtrix-kod
+                  <Hash className="w-4 h-4" /> {t('products.barcode')}
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -1047,7 +1047,7 @@ const Products: React.FC = () => {
                     onChange={(e) => setForm({ ...form, barcode: e.target.value })}
                     onKeyDown={handleBarcodeKeyDown}
                     className="flex-1 px-4 py-3 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
-                    placeholder="Skanerlang yoki kiriting"
+                    placeholder={t('products.scanOrEnter')}
                     autoFocus
                   />
                   <button
@@ -1098,10 +1098,10 @@ const Products: React.FC = () => {
                 </div>
               </div>
 
-              {/* Tan narxi */}
+              {/* {t('products.purchasePrice')} */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  <DollarSign className="w-4 h-4 inline" /> Tan narxi
+                  <DollarSign className="w-4 h-4 inline" /> {t('products.purchasePrice')}
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="relative">
@@ -1127,10 +1127,10 @@ const Products: React.FC = () => {
                 </div>
               </div>
 
-              {/* Sotish narxi */}
+              {/* {t('products.sellingPrice')} */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  <DollarSign className="w-4 h-4 inline" /> Sotish narxi *
+                  <DollarSign className="w-4 h-4 inline" /> {t('products.sellingPrice')} *
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="relative">
@@ -1158,7 +1158,7 @@ const Products: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1">
-                  <Box className="w-4 h-4" /> Qoldiq
+                  <Box className="w-4 h-4" /> {t('products.stock')}
                 </label>
                 <input
                   type="number"
@@ -1171,10 +1171,10 @@ const Products: React.FC = () => {
             </div>
             <div className="p-6 bg-gray-50 flex gap-3">
               <button onClick={() => setShowAddModal(false)} className="flex-1 px-4 py-3 text-gray-700 bg-white rounded-xl hover:bg-gray-100 font-semibold transition-all border border-gray-200">
-                Bekor qilish
+                {t('common.cancel')}
               </button>
               <button onClick={handleAddProduct} className="flex-1 px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold hover:from-emerald-600 hover:to-teal-700 transition-all shadow-lg shadow-emerald-500/25">
-                Qo'shish
+                {t('common.add')}
               </button>
             </div>
           </div>
@@ -1186,7 +1186,7 @@ const Products: React.FC = () => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowEditModal(false)}>
           <div className="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200" onClick={(e) => e.stopPropagation()}>
             <div className="p-6 flex justify-between items-center bg-gradient-to-r from-emerald-500 to-teal-600">
-              <h3 className="text-xl font-bold text-white">Mahsulotni tahrirlash</h3>
+              <h3 className="text-xl font-bold text-white">{t('products.editProductTitle')}</h3>
               <button onClick={() => setShowEditModal(false)} className="p-2 hover:bg-white/20 rounded-xl transition-colors">
                 <X className="w-5 h-5 text-white" />
               </button>
@@ -1205,14 +1205,14 @@ const Products: React.FC = () => {
                       onClick={() => setForm({ ...form, category_id: '' })}
                       className="text-xs text-red-500 hover:text-red-600 font-medium"
                     >
-                      Tozalash
+                      {t('common.clear')}
                     </button>
                   )}
                 </div>
 
                 {form.category_id && (
                   <div className="mb-3 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-xl">
-                    <span className="text-sm text-gray-600">Tanlangan: </span>
+                    <span className="text-sm text-gray-600">{t('common.selected')}: </span>
                     <span className="text-sm font-semibold text-emerald-700">
                       {categories.find(c => c._id === form.category_id)?.name || '—'}
                     </span>
@@ -1222,7 +1222,7 @@ const Products: React.FC = () => {
                 {/* Список категорий */}
                 <div className="space-y-2 max-h-40 overflow-y-auto mb-3">
                   {categories.length === 0 ? (
-                    <p className="text-sm text-gray-400 text-center py-4">Kategoriyalar yo'q</p>
+                    <p className="text-sm text-gray-400 text-center py-4">{t('products.noCategories')}</p>
                   ) : (
                     categories.map((cat) => (
                       <div
@@ -1278,7 +1278,7 @@ const Products: React.FC = () => {
                       onChange={(e) => setNewCategoryName(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleAddCategory()}
                       className="flex-1 px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
-                      placeholder="Kategoriya nomi..."
+                      placeholder="{t('products.enterCategoryName')}"
                       autoFocus
                     />
                     <button
@@ -1303,7 +1303,7 @@ const Products: React.FC = () => {
                     className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-dashed border-gray-300 rounded-xl text-sm font-medium text-gray-500 hover:border-emerald-400 hover:text-emerald-600 hover:bg-emerald-50 transition-all"
                   >
                     <Plus className="w-4 h-4" />
-                    Kategoriya yaratish
+                    {t('products.createCategory')}
                   </button>
                 )}
               </div>
@@ -1319,19 +1319,19 @@ const Products: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Tavsif</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('common.description')}</label>
                 <textarea
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all resize-none"
                   rows={2}
-                  placeholder="Qo'shimcha ma'lumot..."
+                  placeholder={t('products.additionalInfo')}
                 />
               </div>
-              {/* Shtrix-kod */}
+              {/* {t('products.barcode')} */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1">
-                  <Hash className="w-4 h-4" /> Shtrix-kod
+                  <Hash className="w-4 h-4" /> {t('products.barcode')}
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -1340,7 +1340,7 @@ const Products: React.FC = () => {
                     onChange={(e) => setForm({ ...form, barcode: e.target.value })}
                     onKeyDown={handleBarcodeKeyDown}
                     className="flex-1 px-4 py-3 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
-                    placeholder="Skanerlang yoki kiriting"
+                    placeholder={t('products.scanOrEnter')}
                   />
                   <button
                     type="button"
@@ -1390,10 +1390,10 @@ const Products: React.FC = () => {
                 </div>
               </div>
 
-              {/* Tan narxi */}
+              {/* {t('products.purchasePrice')} */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  <DollarSign className="w-4 h-4 inline" /> Tan narxi
+                  <DollarSign className="w-4 h-4 inline" /> {t('products.purchasePrice')}
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="relative">
@@ -1419,10 +1419,10 @@ const Products: React.FC = () => {
                 </div>
               </div>
 
-              {/* Sotish narxi */}
+              {/* {t('products.sellingPrice')} */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  <DollarSign className="w-4 h-4 inline" /> Sotish narxi *
+                  <DollarSign className="w-4 h-4 inline" /> {t('products.sellingPrice')} *
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="relative">
@@ -1450,7 +1450,7 @@ const Products: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1">
-                  <Box className="w-4 h-4" /> Qoldiq
+                  <Box className="w-4 h-4" /> {t('products.stock')}
                 </label>
                 <input
                   type="number"
@@ -1463,10 +1463,10 @@ const Products: React.FC = () => {
             </div>
             <div className="p-6 bg-gray-50 flex gap-3">
               <button onClick={() => setShowEditModal(false)} className="flex-1 px-4 py-3 text-gray-700 bg-white rounded-xl hover:bg-gray-100 font-semibold transition-all border border-gray-200">
-                Bekor qilish
+                {t('common.cancel')}
               </button>
               <button onClick={handleEditProduct} className="flex-1 px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold hover:from-emerald-600 hover:to-teal-700 transition-all shadow-lg shadow-emerald-500/25">
-                Saqlash
+                {t('common.save')}
               </button>
             </div>
           </div>
@@ -1487,7 +1487,7 @@ const Products: React.FC = () => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowBarcodeModal(false)}>
           <div className="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200" onClick={(e) => e.stopPropagation()}>
             <div className="p-6 flex justify-between items-center bg-gradient-to-r from-purple-500 to-indigo-600">
-              <h3 className="text-xl font-bold text-white">Shtrix kod</h3>
+              <h3 className="text-xl font-bold text-white">{t('products.barcodeTitle')}</h3>
               <button onClick={() => setShowBarcodeModal(false)} className="p-2 hover:bg-white/20 rounded-xl transition-colors">
                 <X className="w-5 h-5 text-white" />
               </button>
@@ -1543,7 +1543,7 @@ const Products: React.FC = () => {
                     <!DOCTYPE html>
                     <html>
                     <head>
-                      <title>Shtrix kod</title>
+                      <title>{t('products.barcodeTitle')}</title>
                       <style>
                         @page {
                           size: 58mm 29mm;
@@ -1632,7 +1632,7 @@ const Products: React.FC = () => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowEditCategoryModal(false)}>
           <div className="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="p-5 bg-gradient-to-r from-blue-500 to-indigo-600 flex justify-between items-center">
-              <h3 className="text-lg font-bold text-white">Kategoriyani tahrirlash</h3>
+              <h3 className="text-lg font-bold text-white">{t('products.editCategory')}</h3>
               <button onClick={() => setShowEditCategoryModal(false)} className="p-2 hover:bg-white/20 rounded-xl">
                 <X className="w-5 h-5 text-white" />
               </button>
@@ -1645,7 +1645,7 @@ const Products: React.FC = () => {
                 onChange={(e) => setNewCategoryName(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleEditCategory()}
                 className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Kategoriya nomi..."
+                placeholder="{t('products.enterCategoryName')}"
                 autoFocus
               />
             </div>
@@ -1654,13 +1654,13 @@ const Products: React.FC = () => {
                 onClick={() => setShowEditCategoryModal(false)}
                 className="flex-1 px-4 py-2.5 text-gray-700 bg-white rounded-xl hover:bg-gray-100 font-medium border border-gray-200"
               >
-                Bekor qilish
+                {t('common.cancel')}
               </button>
               <button
                 onClick={handleEditCategory}
                 className="flex-1 px-4 py-2.5 bg-blue-500 text-white rounded-xl font-medium hover:bg-blue-600"
               >
-                Saqlash
+                {t('common.save')}
               </button>
             </div>
           </div>
@@ -1671,3 +1671,14 @@ const Products: React.FC = () => {
 };
 
 export default Products;
+
+
+
+
+
+
+
+
+
+
+

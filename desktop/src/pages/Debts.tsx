@@ -1091,7 +1091,7 @@ const Debts: React.FC = () => {
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-100 text-amber-700 text-xs font-medium rounded-full">
             <Clock className="w-3 h-3" />
-            {convertToLanguage('Bugun', language)}
+            {convertToLanguage(t('statistics.today'), language)}
           </span>
         );
       default:
@@ -1155,7 +1155,7 @@ const Debts: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={convertToLanguage('Qidirish...', language)}
+                placeholder={convertToLanguage(t('common.search'), language)}
                 className="w-full pl-10 pr-4 py-2.5 bg-gray-100/80 border-0 rounded-xl text-sm focus:ring-2 focus:ring-cyan-500/50 focus:bg-white transition-all"
               />
             </div>
@@ -1401,7 +1401,7 @@ const Debts: React.FC = () => {
                               <div className="grid grid-cols-3 gap-2">
                                 {/* 1. Jami qarz */}
                                 <div className="text-center p-2 bg-blue-50 rounded-lg border border-blue-200">
-                                  <p className="text-xs text-blue-600 font-medium">{convertToLanguage('Jami', language)}</p>
+                                  <p className="text-xs text-blue-600 font-medium">{convertToLanguage(t('common.total'), language)}</p>
                                   <p className="text-sm font-bold text-blue-700">{formatMoney(debt.amount)}</p>
                                 </div>
                                 
@@ -1937,7 +1937,7 @@ const Debts: React.FC = () => {
                           })}
                         </div>
                         <div className="mt-3 pt-2 border-t border-purple-200 flex justify-between items-center">
-                          <span className="text-xs font-semibold text-gray-600">{convertToLanguage('Jami', language)}:</span>
+                          <span className="text-xs font-semibold text-gray-600">{convertToLanguage(t('common.total'), language)}:</span>
                           <span className="text-sm font-bold text-purple-700">{parseFloat(form.amountUzs).toLocaleString()} {convertToLanguage("so'm", language)}</span>
                         </div>
                       </div>
@@ -2149,7 +2149,7 @@ const Debts: React.FC = () => {
                   initialPaymentUzs: ''
                 });
               }} className="flex-1 px-4 py-3 text-gray-700 bg-white rounded-xl font-semibold border border-gray-200">Bekor</button>
-              <button onClick={handleAddMyDebt} className="flex-1 px-4 py-3 bg-gradient-to-r from-cyan-500 to-teal-600 text-white rounded-xl font-semibold">Qo'shish</button>
+              <button onClick={handleAddMyDebt} className="flex-1 px-4 py-3 bg-gradient-to-r from-cyan-500 to-teal-600 text-white rounded-xl font-semibold">{t('common.add')}</button>
             </div>
           </div>
         </div>
@@ -2381,7 +2381,7 @@ const Debts: React.FC = () => {
                         {getCustomerStatus(selectedCustomer) === 'overdue' && (
                           <span className="ml-2 text-xs">({Math.abs(getDaysRemaining(selectedCustomer.debtDueDate) || 0)} {convertToLanguage("kun o'tgan", language)})</span>
                         )}
-                        {getCustomerStatus(selectedCustomer) === 'today' && <span className="ml-2 text-xs">({convertToLanguage('Bugun', language)})</span>}
+                        {getCustomerStatus(selectedCustomer) === 'today' && <span className="ml-2 text-xs">({convertToLanguage(t('statistics.today'), language)})</span>}
                         {getCustomerStatus(selectedCustomer) === 'pending' && getDaysRemaining(selectedCustomer.debtDueDate) && (
                           <span className="ml-2 text-xs">({getDaysRemaining(selectedCustomer.debtDueDate)} {convertToLanguage('kun qoldi', language)})</span>
                         )}
@@ -2872,3 +2872,18 @@ const Debts: React.FC = () => {
 };
 
 export default Debts;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   DollarSign,
   ShoppingCart,
@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useLanguage } from '../i18n';
+import { convertToLanguage } from '../utils/transliterate';
 
 const API_URL = '/api';
 
@@ -106,7 +107,7 @@ type TabType = 'products' | 'debts';
 type DebtSection = 'given' | 'paid' | 'edited' | 'deleted';
 
 const Dashboard: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [period, setPeriod] = useState<'today' | 'week' | 'month'>('today');
   const [searchQuery, setSearchQuery] = useState('');
@@ -168,7 +169,7 @@ const Dashboard: React.FC = () => {
     return date.toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   };
 
-  const filteredCashiers = cashierSummaries.filter((c) => c.cashierName.toLowerCase().includes(searchQuery.toLowerCase()));
+  const filteredCashiers = cashierSummaries.filter((c) => convertToLanguage(c.cashierName, language).toLowerCase().includes(searchQuery.toLowerCase()));
 
   const getPeriodLabel = () => {
     switch (period) {
@@ -194,7 +195,7 @@ const Dashboard: React.FC = () => {
                 <ArrowLeft className="w-5 h-5 text-gray-600" />
               </button>
               <div className="flex-1">
-                <h1 className="text-xl font-semibold text-gray-900">{cashierDetail.cashier.name}</h1>
+                <h1 className="text-xl font-semibold text-gray-900">{convertToLanguage(cashierDetail.cashier.name, language)}</h1>
                 <p className="text-sm text-gray-500">@{cashierDetail.cashier.username}</p>
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 bg-gray-100 rounded-lg text-sm text-gray-600">
@@ -311,7 +312,7 @@ const Dashboard: React.FC = () => {
                         <div className="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center text-sm font-semibold text-gray-600">
                           {idx + 1}
                         </div>
-                        <span className="font-medium text-gray-900">{product.name}</span>
+                        <span className="font-medium text-gray-900">{convertToLanguage(product.name, language)}</span>
                       </div>
                       <div className="text-right">
                         <p className="font-semibold text-gray-900">{product.quantity} {t('common.pcs')}</p>
@@ -365,7 +366,7 @@ const Dashboard: React.FC = () => {
                                 <User className="w-5 h-5 text-rose-600" />
                               </div>
                               <div>
-                                <p className="font-medium text-gray-900">{debt.customerName}</p>
+                                <p className="font-medium text-gray-900">{convertToLanguage(debt.customerName, language)}</p>
                                 <p className="text-xs text-gray-400">{formatDate(debt.date)}</p>
                               </div>
                             </div>
@@ -412,7 +413,7 @@ const Dashboard: React.FC = () => {
                                 <CheckCircle className="w-5 h-5 text-green-600" />
                               </div>
                               <div>
-                                <p className="font-medium text-gray-900">{debt.customerName}</p>
+                                <p className="font-medium text-gray-900">{convertToLanguage(debt.customerName, language)}</p>
                                 <p className="text-xs text-gray-400">{formatDate(debt.date)}</p>
                               </div>
                             </div>
@@ -460,7 +461,7 @@ const Dashboard: React.FC = () => {
                                   <Edit3 className="w-5 h-5 text-amber-600" />
                                 </div>
                                 <div>
-                                  <p className="font-medium text-gray-900">{edit.customerName}</p>
+                                  <p className="font-medium text-gray-900">{convertToLanguage(edit.customerName, language)}</p>
                                   <p className="text-xs text-gray-400">{formatDate(edit.date)}</p>
                                 </div>
                               </div>
@@ -511,7 +512,7 @@ const Dashboard: React.FC = () => {
                                 <Trash2 className="w-5 h-5 text-gray-600" />
                               </div>
                               <div>
-                                <p className="font-medium text-gray-900">{del.customerName}</p>
+                                <p className="font-medium text-gray-900">{convertToLanguage(del.customerName, language)}</p>
                                 <p className="text-xs text-gray-400">{formatDate(del.date)}</p>
                               </div>
                             </div>
@@ -676,10 +677,10 @@ const Dashboard: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
-                      <span className="text-xl font-bold text-gray-600">{cashier.cashierName.charAt(0).toUpperCase()}</span>
+                      <span className="text-xl font-bold text-gray-600">{convertToLanguage(cashier.cashierName, language).charAt(0).toUpperCase()}</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900 text-lg">{cashier.cashierName}</p>
+                      <p className="font-semibold text-gray-900 text-lg">{convertToLanguage(cashier.cashierName, language)}</p>
                       <div className="flex items-center gap-3 mt-1">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-lg text-xs font-medium">
                           <ShoppingCart className="w-3 h-3" />
@@ -720,3 +721,5 @@ const Dashboard: React.FC = () => {
 };
 
 export default Dashboard;
+
+

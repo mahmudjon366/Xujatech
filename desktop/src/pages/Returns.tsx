@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   RotateCcw,
   Search,
@@ -179,11 +179,11 @@ const Returns: React.FC = () => {
 
   const handleSubmitReturn = async () => {
     if (returnItems.length === 0) {
-      toast.error("Kamida bitta mahsulot qo'shing");
+      toast.error(t('returns.addAtLeastOneProduct'));
       return;
     }
     if (!reason) {
-      toast.error("Qaytarish sababini kiriting");
+      toast.error(t('returns.enterReason'));
       return;
     }
 
@@ -210,7 +210,7 @@ const Returns: React.FC = () => {
       const data = await response.json();
       
       if (data.success) {
-        toast.success("Qaytarish ro'yxatga olindi");
+        toast.success(t('returns.returnSaved'));
         loadReturns();
       } else {
         // Fallback to localStorage
@@ -230,7 +230,7 @@ const Returns: React.FC = () => {
     existing.unshift(newReturn);
     localStorage.setItem('productReturns', JSON.stringify(existing));
     setReturns(existing);
-    toast.success("Qaytarish ro'yxatga olindi");
+    toast.success(t('returns.returnSaved'));
   };
 
   const resetForm = () => {
@@ -256,7 +256,7 @@ const Returns: React.FC = () => {
       const data = await response.json();
       
       if (data.success) {
-        toast.success("Qaytarish tasdiqlandi, mahsulotlar omborga qaytarildi");
+        toast.success(t('returns.returnApproved'));
         loadReturns();
       } else {
         approveReturnLocal(returnItem);
@@ -275,7 +275,7 @@ const Returns: React.FC = () => {
     );
     localStorage.setItem('productReturns', JSON.stringify(updated));
     setReturns(updated);
-    toast.success("Qaytarish tasdiqlandi");
+    toast.success(t('returns.returnApproved'));
   };
 
   const handleRejectReturn = async (returnItem: ProductReturn) => {
@@ -288,7 +288,7 @@ const Returns: React.FC = () => {
       const data = await response.json();
       
       if (data.success) {
-        toast.success("Qaytarish rad etildi");
+        toast.success(t('returns.returnRejected'));
         loadReturns();
       } else {
         rejectReturnLocal(returnItem);
@@ -307,7 +307,7 @@ const Returns: React.FC = () => {
     );
     localStorage.setItem('productReturns', JSON.stringify(updated));
     setReturns(updated);
-    toast.success("Qaytarish rad etildi");
+    toast.success(t('returns.returnRejected'));
   };
 
   const handleDeleteReturn = async (returnItem: ProductReturn) => {
@@ -322,7 +322,7 @@ const Returns: React.FC = () => {
       const data = await response.json();
       
       if (data.success) {
-        toast.success("Qaytarish o'chirildi");
+        toast.success(t('returns.returnDeleted'));
         loadReturns();
       } else {
         deleteReturnLocal(returnItem);
@@ -338,7 +338,7 @@ const Returns: React.FC = () => {
     const filtered = existing.filter(r => r._id !== returnItem._id);
     localStorage.setItem('productReturns', JSON.stringify(filtered));
     setReturns(filtered);
-    toast.success("Qaytarish o'chirildi");
+    toast.success(t('returns.returnDeleted'));
   };
 
   const filteredReturns = returns.filter(r => 
@@ -498,7 +498,7 @@ const Returns: React.FC = () => {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-gray-900">
-                        {returnItem.items.length} ta mahsulot
+                        {returnItem.items.length} ta {t('products.title')}
                       </p>
                       <p className="text-xs text-gray-500">
                         {returnItem.customerName || 'Noma\'lum mijoz'} • {formatDate(returnItem.createdAt)}
@@ -560,9 +560,9 @@ const Returns: React.FC = () => {
                 </div>
               </div>
 
-              {/* Mahsulot qo'shish */}
+              {/* {t('products.title')} {t('common.add')} */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Mahsulot qo'shish</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('products.title')} {t('common.add')}</label>
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input 
@@ -570,7 +570,7 @@ const Returns: React.FC = () => {
                     value={productSearch} 
                     onChange={(e) => setProductSearch(e.target.value)} 
                     className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-orange-500" 
-                    placeholder="Mahsulot nomi yoki shtrix kod..."
+                    placeholder="{t('products.title')} nomi yoki shtrix kod..."
                   />
                 </div>
                 {productSearch && (
@@ -592,10 +592,10 @@ const Returns: React.FC = () => {
                 )}
               </div>
 
-              {/* Tanlangan mahsulotlar */}
+              {/* Tanlangan {t('products.title')}lar */}
               {returnItems.length > 0 && (
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Qaytariladigan mahsulotlar</label>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">Qaytariladigan {t('products.title')}lar</label>
                   <div className="space-y-2">
                     {returnItems.map(item => (
                       <div key={item.productId} className="flex items-center gap-3 p-3 bg-orange-50 rounded-xl border border-orange-200">
@@ -625,7 +625,7 @@ const Returns: React.FC = () => {
                       </div>
                     ))}
                     <div className="flex justify-between items-center p-3 bg-orange-100 rounded-xl">
-                      <span className="font-semibold text-gray-700">Jami:</span>
+                      <span className="font-semibold text-gray-700">{t('common.total')}:</span>
                       <span className="text-xl font-bold text-orange-600">{formatMoney(getTotalAmount())} so'm</span>
                     </div>
                   </div>
@@ -641,8 +641,8 @@ const Returns: React.FC = () => {
                   className="w-full px-4 py-2.5 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-orange-500"
                 >
                   <option value="">Tanlang...</option>
-                  <option value="Nuqsonli mahsulot">Nuqsonli mahsulot</option>
-                  <option value="Noto'g'ri mahsulot">Noto'g'ri mahsulot</option>
+                  <option value="Nuqsonli {t('products.title')}">Nuqsonli {t('products.title')}</option>
+                  <option value="Noto'g'ri {t('products.title')}">Noto'g'ri {t('products.title')}</option>
                   <option value="Mijoz fikrini o'zgartirdi">Mijoz fikrini o'zgartirdi</option>
                   <option value="Muddati o'tgan">Muddati o'tgan</option>
                   <option value="Boshqa">Boshqa</option>
@@ -663,7 +663,7 @@ const Returns: React.FC = () => {
             </div>
             <div className="p-6 bg-gray-50 flex gap-3 sticky bottom-0">
               <button onClick={() => { setShowAddModal(false); resetForm(); }} className="flex-1 px-4 py-3 text-gray-700 bg-white rounded-xl font-semibold border border-gray-200">Bekor</button>
-              <button onClick={handleSubmitReturn} className="flex-1 px-4 py-3 bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl font-semibold">Saqlash</button>
+              <button onClick={handleSubmitReturn} className="flex-1 px-4 py-3 bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl font-semibold">{t('common.save')}</button>
             </div>
           </div>
         </div>
@@ -704,9 +704,9 @@ const Returns: React.FC = () => {
                 </div>
               )}
 
-              {/* Mahsulotlar */}
+              {/* {t('products.title')}lar */}
               <div>
-                <h4 className="text-sm font-semibold text-gray-700 mb-2">Mahsulotlar</h4>
+                <h4 className="text-sm font-semibold text-gray-700 mb-2">{t('products.title')}lar</h4>
                 <div className="space-y-2">
                   {selectedReturn.items.map((item, idx) => (
                     <div key={idx} className="flex justify-between items-center p-3 bg-orange-50 rounded-xl">
@@ -720,9 +720,9 @@ const Returns: React.FC = () => {
                 </div>
               </div>
 
-              {/* Jami */}
+              {/* {t('common.total')} */}
               <div className="flex justify-between items-center p-4 bg-orange-100 rounded-xl">
-                <span className="font-semibold text-gray-700">Jami summa:</span>
+                <span className="font-semibold text-gray-700">{t('common.total')} summa:</span>
                 <span className="text-2xl font-bold text-orange-600">{formatMoney(selectedReturn.totalAmount)} so'm</span>
               </div>
 
@@ -773,3 +773,7 @@ const Returns: React.FC = () => {
 };
 
 export default Returns;
+
+
+
+

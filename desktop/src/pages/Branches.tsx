@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Building2,
   Plus,
@@ -411,3 +411,5 @@ const Branches: React.FC = () => {
 };
 
 export default Branches;
+
+
